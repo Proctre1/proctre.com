@@ -1,5 +1,28 @@
-/* Proctre.com page behavior: footer year and optional footer email. */
+/* Proctre.com page behavior: theme switch, footer year and optional footer email. */
 (function () {
+	/* Theme switch. Dark is the default; choosing light is remembered in this browser only.
+	   The early script in each page's <head> applies a saved choice before the page paints. */
+	var KEY = 'proctre-theme', root = document.documentElement;
+	var bar = document.querySelector('meta[name="theme-color"]');
+	function apply(theme) {
+		if (theme === 'light') root.dataset.theme = 'light';
+		else delete root.dataset.theme;
+		if (bar) bar.content = theme === 'light' ? '#f4efe4' : '#0c1a26';
+		var next = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+		document.querySelectorAll('.theme-btn').forEach(function (b) {
+			b.setAttribute('aria-label', next);
+			b.title = next;
+		});
+	}
+	apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+	document.querySelectorAll('.theme-btn').forEach(function (b) {
+		b.addEventListener('click', function () {
+			var theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+			apply(theme);
+			try { localStorage.setItem(KEY, theme); } catch (e) { /* storage blocked: the switch still works for this page */ }
+		});
+	});
+
 	var year = document.getElementById('year');
 	if (year) year.textContent = new Date().getFullYear();
 

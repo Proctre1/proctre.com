@@ -3,47 +3,67 @@
    Wide heavy headlines carry the energy; the founder's story is set in a serif, like a letter.
    Colours and fonts are defined once below, so a rebrand only touches this block. */
 :root{
-  color-scheme:dark;
+  /* Brand palette: fixed in both themes. Bright colours are block fills; --ink is the text on them. */
   --navy:#0c1a26; --navy-2:#13273a; --paper:#f4efe4; --paper-2:#b9c2c6;
-  --orange:#ff7a1a; --violet:#a592ff; --green:#3fd68a; --cyan:#4cc8e6;
+  --orange:#ff7a1a; --violet:#a592ff; --green:#3fd68a; --cyan:#4cc8e6; --ink:#0c1a26;
+  /* Theme roles: dark is the default; [data-theme="light"] below swaps only these. */
+  color-scheme:dark;
+  --bg:var(--navy); --bg-2:var(--navy-2); --fg:var(--paper); --fg-2:var(--paper-2);
+  --orange-text:var(--orange); --cyan-text:var(--cyan);
+  --define-bg:var(--paper); --define-fg:var(--navy); --block-plain:var(--paper);
   --f-display:"Archivo","Arial Black","Segoe UI",sans-serif;
   --f-text:"Newsreader",Georgia,"Times New Roman",serif;
   --max:1160px; --gutter:22px;
 }
+/* Light theme. Orange and cyan text are darkened so they stay readable on cream (4.6:1 or better). */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4efe4; --bg-2:#e8e0cf; --fg:#0c1a26; --fg-2:#4a5763;
+  --orange-text:#a84208; --cyan-text:#0a6b84;
+  --define-bg:#0c1a26; --define-fg:#f4efe4; --block-plain:#e3d9c4;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--navy);color:var(--paper);font:400 17px/1.55 var(--f-display)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--f-display)}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-.tool:focus-visible{outline-color:var(--navy);outline-offset:-8px}
-.skip{position:absolute;left:-999px;top:0;padding:10px 14px;background:var(--paper);color:var(--navy);font-weight:700}
+a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.tool:focus-visible{outline-color:var(--ink);outline-offset:-8px}
+.skip{position:absolute;left:-999px;top:0;padding:10px 14px;background:var(--fg);color:var(--bg);font-weight:700}
 .skip:focus{left:8px;top:8px;z-index:5}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
 .wide{font-family:var(--f-display);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .label{font:700 13px/1.2 var(--f-display);font-stretch:110%;letter-spacing:.14em;text-transform:uppercase}
 
 /* Header */
-.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:22px}
-.mark{font-size:24px;letter-spacing:.1em;color:var(--orange);text-decoration:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.mark{font-size:24px;letter-spacing:.1em;color:var(--orange-text);text-decoration:none}
+.top-end{display:flex;align-items:center;gap:28px}
 .nav{display:flex;gap:28px;font-weight:600;font-size:15px}
 .nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
-.nav a:hover{border-color:var(--orange)}
+.nav a:hover{border-color:var(--orange-text)}
+/* Theme switch: a square icon button. Shows a sun in the dark theme and a moon in the light theme. */
+.theme-btn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.theme-btn:hover{border-color:var(--orange-text);color:var(--orange-text)}
+.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .moon,[data-theme="light"] .theme-btn .sun{display:none}
+[data-theme="light"] .theme-btn .moon{display:block}
+.ledger .theme-btn:hover{border-color:var(--cyan-text);color:var(--cyan-text)}
 
 /* Hero */
 .hero .wrap{display:grid;gap:30px;padding-block:clamp(36px,7vw,90px) clamp(52px,8vw,104px)}
 .hero h1{font-size:clamp(1.9rem,5vw,3.9rem);line-height:1.02;max-width:14ch}
-.hero h1 mark{background:var(--orange);color:var(--navy);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 mark{background:var(--orange);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lede{font:400 clamp(1.15rem,1.9vw,1.45rem)/1.5 var(--f-text);max-width:52ch}
 .lede strong{font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:10px 30px;font-weight:700}
-.jump a{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:6px}
-.jump a:hover{color:var(--orange)}
+.jump a{text-decoration:underline;text-decoration-color:var(--orange-text);text-decoration-thickness:3px;text-underline-offset:6px}
+.jump a:hover{color:var(--orange-text)}
 
 /* Brands: three flat colour blocks, edge to edge. Each block sets its own colour with --c. */
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.tool{background:var(--c);color:var(--navy);text-decoration:none;padding:clamp(30px,5vw,64px) var(--gutter) clamp(34px,5vw,64px)}
+.tool{background:var(--c);color:var(--ink);text-decoration:none;padding:clamp(30px,5vw,64px) var(--gutter) clamp(34px,5vw,64px)}
 .tool .in{display:grid;gap:18px;align-content:start;width:100%;max-width:calc(var(--max) / 3 - var(--gutter) * 2)}
 .tool:first-child .in{margin-left:auto}
 .tool:nth-child(2) .in{margin-inline:auto}
@@ -56,52 +76,52 @@ a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .tool:hover h3{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
 
 /* The name */
-.name{background:var(--orange);color:var(--navy)}
+.name{background:var(--orange);color:var(--ink)}
 .name .wrap{display:grid;gap:22px;padding-block:clamp(48px,7vw,96px)}
 .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em .35em;font-size:clamp(1.45rem,3.9vw,3rem);line-height:1.1}
 .sum .op{font-weight:400;font-stretch:100%}
-.sum .res{background:var(--navy);color:var(--orange);padding:0 .14em}
+.sum .res{background:var(--ink);color:var(--orange);padding:0 .14em}
 .name .note{font:400 1.25rem/1.5 var(--f-text);max-width:54ch}
 
 /* Origin story */
 .story .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);padding-block:clamp(60px,9vw,128px)}
 .story h2{font-size:clamp(1.35rem,2.4vw,1.95rem);line-height:1.08}
 .story .side{display:grid;gap:16px;align-content:start}
-.story .side .label{color:var(--orange)}
+.story .side .label{color:var(--orange-text)}
 .letter{display:grid;gap:1.15em;font:400 clamp(1.15rem,1.5vw,1.3rem)/1.6 var(--f-text);max-width:60ch}
-.letter b{font-weight:600;color:var(--orange)}
+.letter b{font-weight:600;color:var(--orange-text)}
 
 /* Standing orders */
-.orders{background:var(--navy-2)}
+.orders{background:var(--bg-2)}
 .orders .wrap{display:grid;gap:26px;padding-block:clamp(52px,8vw,110px)}
-.orders .label{color:var(--orange)}
+.orders .label{color:var(--orange-text)}
 .orders ul{display:grid;gap:.25em}
 .orders li{font-size:clamp(1.2rem,2.9vw,2.2rem);line-height:1.12}
-.orders li:nth-child(2){color:var(--orange)}
+.orders li:nth-child(2){color:var(--orange-text)}
 .orders p{font:400 1.25rem/1.5 var(--f-text);max-width:52ch}
 
 /* Error page */
 .notfound .wrap{display:grid;gap:26px;padding-block:clamp(48px,9vw,120px)}
-.notfound .label{color:var(--orange)}
+.notfound .label{color:var(--orange-text)}
 .notfound h1{font-size:clamp(1.8rem,4.6vw,3.4rem);line-height:1.04}
 
 /* Fulcra page (/fulcra/; body class "ledger"): same flat blocks, with Fulcra's cyan in place of orange as the accent. */
-.ledger .nav a:hover{border-color:var(--cyan)}
-.ledger .jump a{text-decoration-color:var(--cyan)}
-.ledger .jump a:hover{color:var(--cyan)}
-.lg-accent{color:var(--cyan)}
+.ledger .nav a:hover{border-color:var(--cyan-text)}
+.ledger .jump a{text-decoration-color:var(--cyan-text)}
+.ledger .jump a:hover{color:var(--cyan-text)}
+.lg-accent{color:var(--cyan-text)}
 .lg-hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:clamp(30px,5vw,72px)}
 .lg-copy{display:grid;gap:30px}
 .ledger .hero h1{max-width:13ch}
 .ledger .hero h1 mark{background:var(--cyan)}
-.lg-panel{background:var(--cyan);color:var(--navy);padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+.lg-panel{background:var(--cyan);color:var(--ink);padding:clamp(22px,3vw,34px);display:grid;gap:14px}
 .lg-panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
 .lg-figure{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums}
 .lg-note{font:400 1.08rem/1.45 var(--f-text);max-width:34ch}
 .lg-bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:6px}
-.lg-bars span{flex:1;height:var(--h);background:var(--navy);transform-origin:bottom}
+.lg-bars span{flex:1;height:var(--h);background:var(--ink);transform-origin:bottom}
 .lg-bars span:nth-child(even){opacity:.35}
-.lg-rows{display:grid;border-top:3px solid var(--navy)}
+.lg-rows{display:grid;border-top:3px solid var(--ink)}
 .lg-rows li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(12,26,38,.25);font-weight:700;font-variant-numeric:tabular-nums}
 .lg-rows b{font:700 11px/1 var(--f-display);font-stretch:110%;letter-spacing:.12em;text-transform:uppercase;margin-left:8px;vertical-align:2px}
 .lg-features .wrap{display:grid;gap:clamp(32px,5vw,56px);padding-block:clamp(56px,8vw,112px)}
@@ -109,10 +129,10 @@ a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .lg-h2{font-size:clamp(1.35rem,2.4vw,1.95rem);line-height:1.08}
 .lg-sub{font:400 clamp(1.15rem,1.5vw,1.3rem)/1.5 var(--f-text);max-width:52ch}
 .lg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
-.lg-grid li{display:grid;gap:10px;align-content:start;border-top:3px solid var(--cyan);padding-top:18px}
+.lg-grid li{display:grid;gap:10px;align-content:start;border-top:3px solid var(--cyan-text);padding-top:18px}
 .lg-grid h3{font-size:1.1rem;line-height:1.15}
-.lg-grid p{font:400 1.15rem/1.5 var(--f-text);color:var(--paper)}
-.lg-define{background:var(--paper);color:var(--navy)}
+.lg-grid p{font:400 1.15rem/1.5 var(--f-text);color:var(--fg)}
+.lg-define{background:var(--define-bg);color:var(--define-fg)}
 .lg-define .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:end;padding-block:clamp(48px,7vw,96px)}
 .lg-entry{margin:0;display:grid;gap:18px}
 .lg-entry dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
@@ -122,34 +142,34 @@ a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .lg-entry ol{margin:0;padding-left:1.4em;display:grid;gap:10px;font:400 clamp(1.15rem,1.6vw,1.35rem)/1.5 var(--f-text);max-width:52ch}
 .lg-entry ol li::marker{font:800 .9em var(--f-display)}
 .lg-entry b{font-weight:600}
-.lg-usage{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid var(--navy);padding-top:16px;font:400 clamp(1.15rem,1.6vw,1.35rem)/1.5 var(--f-text);max-width:52ch}
+.lg-usage{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid currentColor;padding-top:16px;font:400 clamp(1.15rem,1.6vw,1.35rem)/1.5 var(--f-text);max-width:52ch}
 .lg-quote{margin:0;display:grid;gap:12px;border-left:6px solid var(--cyan);padding-left:20px}
 .lg-quote p{font:italic 400 clamp(1.2rem,1.8vw,1.5rem)/1.4 var(--f-text)}
-.lg-levers{background:var(--navy-2)}
+.lg-levers{background:var(--bg-2)}
 .lg-levers .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,112px)}
 .lg-levers-copy{display:grid;gap:16px}
 .lg-ticks{display:grid;gap:8px;font:400 1.15rem/1.45 var(--f-text);margin-top:6px}
 .lg-ticks li{padding-left:1.4em;position:relative}
-.lg-ticks li::before{content:"";position:absolute;left:0;top:.55em;width:.7em;height:.7em;background:var(--cyan)}
-.lg-rank{background:var(--cyan);color:var(--navy);padding:clamp(22px,3vw,34px);display:grid;gap:18px}
+.lg-ticks li::before{content:"";position:absolute;left:0;top:.55em;width:.7em;height:.7em;background:var(--cyan-text)}
+.lg-rank{background:var(--cyan);color:var(--ink);padding:clamp(22px,3vw,34px);display:grid;gap:18px}
 .lg-rank ol{display:grid;gap:16px;margin:0;padding:0;list-style:none}
 .lg-rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-weight:700}
 .lg-rank li b{font-variant-numeric:tabular-nums}
-.lg-rank li i{grid-column:1 / -1;height:12px;background:var(--navy);width:var(--w);transform-origin:left}
+.lg-rank li i{grid-column:1 / -1;height:12px;background:var(--ink);width:var(--w);transform-origin:left}
 .js .lg-rank.reveal i{transition:transform 1s cubic-bezier(.2,.8,.2,1) .25s}
 .js .lg-rank.reveal.pending i{transform:scaleX(0)}
-.ledger .orders .label{color:var(--cyan)}
-.ledger .orders li:nth-child(2){color:var(--cyan)}
+.ledger .orders .label{color:var(--cyan-text)}
+.ledger .orders li:nth-child(2){color:var(--cyan-text)}
 .lg-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;max-width:var(--max)}
 .lg-points p{font:400 1.15rem/1.5 var(--f-text);max-width:46ch}
-.lg-points b{font-weight:600;color:var(--cyan)}
+.lg-points b{font-weight:600;color:var(--cyan-text)}
 .lg-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lg-plans .tool .in{max-width:calc(var(--max) / 2 - var(--gutter) * 2)}
 .lg-plans .tool:nth-child(2) .in{margin-inline:0 auto}
 .lg-plans .tool:hover h3{text-decoration:none}
-.lg-status .label{color:var(--navy)}
-.lg-status .jump a{text-decoration-color:var(--navy)}
-.lg-status .jump a:hover{color:var(--navy);text-decoration-thickness:5px}
+.lg-status .label{color:var(--ink)}
+.lg-status .jump a{text-decoration-color:var(--ink)}
+.lg-status .jump a:hover{color:var(--ink);text-decoration-thickness:5px}
 
 /* Fulcra page motion. Everything rests visible; the script only hides items that start below the fold. */
 .rise{animation:lg-rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms + 60ms)}
@@ -165,7 +185,7 @@ a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .js .reveal.pending{opacity:0;transform:translateY(18px)}
 
 /* Footer */
-.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:26px;font-size:14px;color:var(--paper-2)}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:26px;font-size:14px;color:var(--fg-2)}
 
 @media (max-width:1000px){
   .tools{grid-template-columns:minmax(0,1fr)}
@@ -173,6 +193,7 @@ a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 }
 @media (max-width:760px){
   .nav{display:none}
+  .top-end{gap:0}
   .tools,.story .wrap{grid-template-columns:minmax(0,1fr)}
   .tool .in{max-width:none}
 }
