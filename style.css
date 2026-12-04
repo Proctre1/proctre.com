@@ -11,6 +11,7 @@
   --bg:var(--navy); --bg-2:var(--navy-2); --fg:var(--paper); --fg-2:var(--paper-2);
   --orange-text:var(--orange); --cyan-text:var(--cyan);
   --define-bg:var(--paper); --define-fg:var(--navy); --block-plain:var(--paper);
+  --line:rgba(244,239,228,.16);
   --f-display:"Archivo","Arial Black","Segoe UI",sans-serif;
   --f-text:"Newsreader",Georgia,"Times New Roman",serif;
   --max:1160px; --gutter:22px;
@@ -21,6 +22,7 @@
   --bg:#f4efe4; --bg-2:#e8e0cf; --fg:#0c1a26; --fg-2:#4a5763;
   --orange-text:#a84208; --cyan-text:#0a6b84;
   --define-bg:#0c1a26; --define-fg:#f4efe4; --block-plain:#e3d9c4;
+  --line:rgba(12,26,38,.16);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -31,12 +33,16 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .tool:focus-visible{outline-color:var(--ink);outline-offset:-8px}
 .skip{position:absolute;left:-999px;top:0;padding:10px 14px;background:var(--fg);color:var(--bg);font-weight:700}
-.skip:focus{left:8px;top:8px;z-index:5}
+.skip:focus{left:8px;top:8px;z-index:30}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
 .wide{font-family:var(--f-display);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .label{font:700 13px/1.2 var(--f-display);font-stretch:110%;letter-spacing:.14em;text-transform:uppercase}
 
-/* Header */
+/* Header: stays pinned to the top while scrolling. A hairline appears once the page moves under it.
+   Sections leave room for it, so menu links don't land underneath the header. */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 1px 0 transparent;transition:box-shadow .2s}
+.top.stuck{box-shadow:0 1px 0 var(--line)}
+main [id]{scroll-margin-top:84px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
 .mark{font-size:24px;letter-spacing:.1em;color:var(--orange-text);text-decoration:none}
 .top-end{display:flex;align-items:center;gap:28px}

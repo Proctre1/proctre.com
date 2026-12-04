@@ -23,6 +23,14 @@
 		});
 	});
 
+	/* Pinned header: show its bottom hairline only once the page has scrolled. */
+	var top = document.querySelector('.top');
+	if (top) {
+		var mark = function () { top.classList.toggle('stuck', window.scrollY > 4); };
+		window.addEventListener('scroll', mark, { passive: true });
+		mark();
+	}
+
 	var year = document.getElementById('year');
 	if (year) year.textContent = new Date().getFullYear();
 
