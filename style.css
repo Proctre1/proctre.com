@@ -173,6 +173,7 @@ main [id]{scroll-margin-top:84px}
 .lg-plans .tool .in{max-width:calc(var(--max) / 2 - var(--gutter) * 2)}
 .lg-plans .tool:nth-child(2) .in{margin-inline:0 auto}
 .lg-plans .tool:hover h3{text-decoration:none}
+.lg-plans-note{grid-column:1/-1;margin:0;padding:18px var(--gutter);text-align:center;font:400 1.05rem/1.5 var(--f-text);color:var(--muted,inherit);opacity:.85}
 .lg-status .label{color:var(--ink)}
 .lg-status .jump a{text-decoration-color:var(--ink)}
 .lg-status .jump a:hover{color:var(--ink);text-decoration-thickness:5px}
