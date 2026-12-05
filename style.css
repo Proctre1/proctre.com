@@ -190,6 +190,41 @@ main [id]{scroll-margin-top:84px}
 .js .reveal{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
 .js .reveal.pending{opacity:0;transform:translateY(18px)}
 
+/* Fulcra Home screen: a small flat mock of the app's Home (entity list, month strip, colour blocks). */
+.lg-homesec .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,72px);align-items:center;padding-block:clamp(56px,8vw,112px)}
+.lg-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:10px;background:var(--bg-2);padding:12px;font-size:12px}
+.lg-home .label{font-size:10px;letter-spacing:.12em}
+.lg-home-rail{display:grid;gap:6px;align-content:start}
+.lg-ent{display:grid;padding:7px 8px;border:1px solid var(--line);font-weight:800;text-transform:uppercase;font-size:11px;line-height:1.15}
+.lg-ent small{font-weight:700;font-size:9px;letter-spacing:.1em;opacity:.7}
+.lg-ent.on{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
+.lg-home-main{display:grid;gap:8px;min-width:0}
+.lg-home-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.lg-home-months span{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:2px;height:52px;padding:4px 3px 3px;grid-template-rows:1fr auto}
+.lg-home-months span.on{box-shadow:inset 0 0 0 2px var(--cyan)}
+.lg-home-months i:first-child{height:var(--a);background:var(--cyan)}
+.lg-home-months i:nth-child(2){height:var(--b);background:var(--fg-2)}
+.lg-home-months b{grid-column:1 / -1;text-align:center;font-size:9px;font-weight:800;padding-top:2px}
+.lg-home-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.lg-home-h span{color:var(--fg-2)}
+.lg-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(66px,auto);gap:5px;color:var(--ink)}
+.lg-b{display:flex;flex-direction:column;gap:2px;padding:7px 9px;min-width:0}
+.lg-b small{font:400 11px/1.2 var(--f-text)}
+.lg-b strong{font-size:clamp(.85rem,1.35vw,1.15rem);line-height:1;white-space:nowrap}
+.lg-b-cash{grid-column:span 2;grid-row:span 2;background:var(--cyan)}
+.lg-b-cash strong{font-size:clamp(1.4rem,3vw,2.3rem);margin-top:auto}
+.lg-b-tax{grid-row:span 2;background:var(--orange)}
+.lg-b-tax em{display:block;height:6px;margin-top:auto;background:rgba(12,26,38,.25)}
+.lg-b-tax em::after{content:"";display:block;width:var(--w);height:100%;background:var(--ink)}
+.lg-b-dl{background:var(--paper)}
+.lg-b-mg{background:var(--violet)}
+.lg-b-lv{background:var(--green)}
+.lg-b-close{grid-column:span 3;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 2px var(--cyan);justify-content:center;gap:8px}
+.lg-steps{display:flex;gap:6px;align-items:center}
+.lg-steps i{flex:1;height:10px;box-shadow:inset 0 0 0 2px var(--line)}
+.lg-steps i.d{background:var(--cyan);box-shadow:none}
+.lg-steps i.n{box-shadow:inset 0 0 0 2px var(--cyan)}
+
 /* Footer */
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:26px;font-size:14px;color:var(--fg-2)}
 
@@ -204,11 +239,16 @@ main [id]{scroll-margin-top:84px}
   .tool .in{max-width:none}
 }
 @media (max-width:900px){
-  .lg-hero .wrap,.lg-define .wrap,.lg-levers .wrap{grid-template-columns:minmax(0,1fr)}
+  .lg-hero .wrap,.lg-define .wrap,.lg-levers .wrap,.lg-homesec .wrap{grid-template-columns:minmax(0,1fr)}
   .lg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
   .lg-grid,.lg-points{grid-template-columns:minmax(0,1fr)}
+  .lg-home{grid-template-columns:minmax(0,1fr)}
+  .lg-home-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-home-rail .label{grid-column:1 / -1}
+  .lg-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-b-close,.lg-b-lv{grid-column:span 2}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
