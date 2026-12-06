@@ -59,7 +59,7 @@ main [id]{scroll-margin-top:84px}
 
 /* Hero */
 .hero .wrap{display:grid;gap:30px;padding-block:clamp(36px,7vw,90px) clamp(52px,8vw,104px)}
-.hero h1{font-size:clamp(1.9rem,5vw,3.9rem);line-height:1.02;max-width:14ch}
+.hero h1{font-size:clamp(1.9rem,5vw,3.9rem);line-height:1.02;max-width:19ch}
 .hero h1 mark{background:var(--orange);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lede{font:400 clamp(1.15rem,1.9vw,1.45rem)/1.5 var(--f-text);max-width:52ch}
 .lede strong{font-weight:600}
