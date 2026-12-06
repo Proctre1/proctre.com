@@ -217,7 +217,7 @@ main [id]{scroll-margin-top:84px}
 .lg-b-tax{grid-row:span 2;background:var(--orange)}
 .lg-b-tax em{display:block;height:6px;margin-top:auto;background:rgba(12,26,38,.25)}
 .lg-b-tax em::after{content:"";display:block;width:var(--w);height:100%;background:var(--ink)}
-.lg-b-dl{background:var(--paper)}
+.lg-b-dl{background:var(--define-bg);color:var(--define-fg)}
 .lg-b-mg{background:var(--violet)}
 .lg-b-lv{background:var(--green)}
 .lg-b-close{grid-column:span 3;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 2px var(--cyan);justify-content:center;gap:8px}

@@ -1,0 +1,3 @@
+# GitHub Pages settings. Notes for Claude are in CLAUDE.md, which should not appear on the live site.
+exclude:
+  - CLAUDE.md
