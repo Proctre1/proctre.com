@@ -225,8 +225,26 @@ main [id]{scroll-margin-top:84px}
 .lg-steps i.d{background:var(--cyan);box-shadow:none}
 .lg-steps i.n{box-shadow:inset 0 0 0 2px var(--cyan)}
 
+/* Policy and help pages (/privacy/, /support/): one column of long text in the serif, like a letter. */
+.doc .wrap{display:grid;gap:26px;padding-block:clamp(48px,8vw,104px)}
+.doc .label{color:var(--orange-text)}
+.doc h1{font-size:clamp(1.8rem,4.6vw,3.4rem);line-height:1.04;max-width:20ch}
+.doc-body{display:grid;gap:1.05em;max-width:64ch;font:400 clamp(1.1rem,1.4vw,1.22rem)/1.6 var(--f-text)}
+.doc-body h2{margin-top:1.4em;font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.12}
+.doc-body h3{margin-top:.6em;font:700 1.05rem/1.3 var(--f-display)}
+.doc-body ul{display:grid;gap:.45em;padding-left:1.3em;list-style:square}
+.doc-body li::marker{color:var(--orange-text)}
+.doc-body b{font-weight:600}
+.doc-body a{text-decoration-color:var(--orange-text);text-decoration-thickness:2px;text-underline-offset:4px}
+.doc-body a:hover{color:var(--orange-text)}
+.doc-box{display:grid;gap:.8em;background:var(--block-plain);color:var(--ink);padding:clamp(20px,3vw,30px)}
+.doc-box ul{list-style:square}
+.doc-box li::marker{color:var(--ink)}
+
 /* Footer */
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:26px;font-size:14px;color:var(--fg-2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot-links a:hover{color:var(--fg)}
 
 @media (max-width:1000px){
   .tools{grid-template-columns:minmax(0,1fr)}
