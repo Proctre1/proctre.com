@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
 <script>/* Apply the saved theme before the page paints, so it never flashes dark first. */try{if(localStorage.getItem('proctre-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f4efe4'}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,11 +39,11 @@
       "alternateName": "Proctre",
       "url": "https://proctre.com/",
       "logo": "https://proctre.com/apple-touch-icon.png",
-      "image": "https://proctre.com/og-image.png",
+      "image": "https://proctre.com/og-image.png?v=9",
       "description": "Proctre LLC builds plain-language tools for everyday life: Compositr for writers and speakers, Working Dollars for household money, Fulcra for small-business books, and Evidence Weighed for weighing the arguments on big questions.",
       "brand": [
         { "@type": "Brand", "name": "Compositr", "url": "https://compositr.com/" },
-        { "@type": "Brand", "name": "Working Dollars", "url": "https://www.workingdollars.com/" },
+        { "@type": "Brand", "name": "Working Dollars", "url": "https://workingdollars.com/" },
         { "@type": "Brand", "name": "Fulcra", "url": "https://proctre.com/fulcra/" }
       ]
     },
@@ -72,14 +72,15 @@
 		<p class="jump"><a href="#tools">Get a tool</a><a href="#origin">Read how a joke became a company</a></p>
 	</div></section>
 
-	<section id="tools" class="tools" aria-label="Our tools">
+	<section id="tools" class="tools" aria-labelledby="tools-h">
+		<h2 id="tools-h" class="sr-only">Our tools</h2>
 		<a id="compositr" class="tool" style="--c:var(--violet)" href="https://compositr.com" target="_blank" rel="noopener"><div class="in">
 			<div class="label"><span>Online now</span><span>compositr.com</span></div>
 			<h3 class="wide">Compositr</h3>
 			<p>A writing studio for authors, speakers and pastors. Collect quotes, illustrations and verses, then arrange the pieces into one finished piece, like a work of art.</p>
 			<div class="go">Open Compositr <span aria-hidden="true">&rarr;</span></div>
 		</div></a>
-		<a id="working-dollars" class="tool" style="--c:var(--green)" href="https://www.workingdollars.com" target="_blank" rel="noopener"><div class="in">
+		<a id="working-dollars" class="tool" style="--c:var(--green)" href="https://workingdollars.com/" target="_blank" rel="noopener"><div class="in">
 			<div class="label"><span>On standby</span><span>workingdollars.com</span></div>
 			<h3 class="wide">Working Dollars</h3>
 			<p>A step-by-step money plan for everyday households. Make your dollars work harder than you do.</p>
