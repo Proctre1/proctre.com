@@ -1,6 +1,6 @@
 # proctre.com
 
-The public website for Proctre LLC and its brands: Compositr, Working Dollars and Fulcra.
+The public website for Proctre LLC and its brands: Compositr, Working Dollars, Fulcra and Evidence Weighed.
 Plain static files: no build step, no framework, no package manager.
 
 ## Publishing
@@ -26,6 +26,7 @@ Plain static files: no build step, no framework, no package manager.
 | Path | What it is |
 |---|---|
 | `index.html` | Home page |
+| `about/index.html` | About page: where the name comes from, the origin story and the standing orders |
 | `fulcra/index.html` | Fulcra product page (`<body class="ledger">`); has its own inline motion script |
 | `ledger/index.html` | Redirect from the old `/ledger` address to `/fulcra/` |
 | `404.html` | Error page. Uses root-relative paths (`/style.css`), because it is served at any depth |
@@ -64,7 +65,7 @@ The owner approved this look and rejected others:
 
 ## Changing files
 
-- **Every time `style.css` or `site.js` changes, raise the `?v=` number on its link in all three pages** (`index.html`, `fulcra/index.html`, `404.html`), and keep the number the same on all three. Otherwise returning visitors get an old saved copy.
-- The header (logo, section links, theme button) appears on all three pages. Keep its markup in step across them.
+- **Every time `style.css` or `site.js` changes, raise the `?v=` number on its link in all four pages** (`index.html`, `about/index.html`, `fulcra/index.html`, `404.html`), and keep the number the same on all four. Otherwise returning visitors get an old saved copy.
+- The header (logo, section links, theme button) appears on all four pages. Keep the logo and theme button in step across them; each page lists its own section links.
 - When the share image changes: edit `_og/card.html`, render it (command at the top of that file), then raise the `?v=` on `og-image.png` in the `og:image` and `twitter:image` tags of each page that uses it.
 - Section links in the header jump to `id`s inside `<main>`. Those sections leave room for the pinned header through `scroll-margin-top`.
