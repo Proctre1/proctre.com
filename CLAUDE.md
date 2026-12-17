@@ -66,6 +66,6 @@ The owner approved this look and rejected others:
 ## Changing files
 
 - **Every time `style.css` or `site.js` changes, raise the `?v=` number on its link in all four pages** (`index.html`, `about/index.html`, `fulcra/index.html`, `404.html`), and keep the number the same on all four. Otherwise returning visitors get an old saved copy.
-- The header (logo, section links, theme button) appears on all four pages. Keep the logo and theme button in step across them; each page lists its own section links.
+- The header (logo, menu, theme button) appears on all four pages. Keep its markup in step across them. The menu is the same Tools / About pair (`nav nav-site`, which stays visible on phones) on the home, About and Fulcra pages; the 404 page has no menu. On the About page, its own link carries `aria-current="page"`.
 - When the share image changes: edit `_og/card.html`, render it (command at the top of that file), then raise the `?v=` on `og-image.png` in the `og:image` and `twitter:image` tags of each page that uses it.
 - Section links in the header jump to `id`s inside `<main>`. Those sections leave room for the pinned header through `scroll-margin-top`.
