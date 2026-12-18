@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample recovery plan · Arkyser Site Vault</title>
+<meta name="robots" content="noindex">
+<!-- SAMPLE. The site, people, dates and numbers below are fictional and exist only to show
+     what a Site Vault recovery plan would look like. Site Vault is planned, not built. -->
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
+<style>
+  :root {
+    --din: "Bahnschrift", "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --text: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --page: #b3b7b4; --panel: #c9ccc9; --ink: #131415; --mid: #474b4b; --seam: #a1a5a2;
+    --glass: #050505; --mark: #f1ecdf; --dim: #8f8b7f; --ring: #2b2b2b; --rule: #1d1d1c;
+    --ok: #35d07a; --caut: #ffb020; --warn: #ff3b30;
+  }
+  [data-theme="dark"] { --page: #000; --panel: #0d0e0f; --ink: #ebe8de; --mid: #96958e; --seam: #25272a; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--caut); outline-offset: 3px; }
+  .plac { font: 700 11px/1.2 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
+  .glass { background: var(--glass); color: var(--mark); }
+  .glass .plac { color: var(--dim); }
+  code, .mono { font: 14px/1.45 var(--mono); }
+
+  .sample { background: var(--caut); color: #171103; text-align: center; font: 700 12px/1.3 var(--din); letter-spacing: .14em; text-transform: uppercase; padding: 9px 16px; }
+  .doc { width: min(940px, 100% - 32px); margin: 16px auto; background: var(--panel); border: 1px solid var(--seam); padding: 36px 48px 48px; }
+  .back { font: 700 12px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .tools { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--seam); }
+  .tools button { font: 700 11px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mark); background: var(--glass); border: 0; padding: 10px 12px; cursor: pointer; }
+
+  .title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: 34px 0 26px; border-bottom: 3px solid var(--ink); }
+  h1 { font: 700 clamp(36px, 5.4vw, 62px)/.95 var(--din); letter-spacing: -.02em; margin: 12px 0 10px; }
+  .sub { color: var(--mid); margin: 0; }
+  .lamp { font: 700 12px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; padding: 9px 11px; border: 1px solid var(--ok); color: var(--ok); background: var(--glass); white-space: nowrap; }
+
+  .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+  .glance div { padding: 16px 18px; }
+  .glance b { display: block; font: 700 22px/1.15 var(--din); margin-top: 6px; }
+  .glance small { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+
+  section { margin-top: 48px; }
+  h2 { display: flex; align-items: baseline; gap: 14px; font: 700 28px/1.1 var(--din); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--seam); }
+  h2 .n { font-size: 14px; letter-spacing: .14em; color: var(--mid); }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--mid); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--seam); }
+  thead th { font: 700 11px/1.2 var(--din); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+  tbody th { font: 700 16px/1.3 var(--din); }
+  td { color: var(--mid); }
+  .wrap { overflow-x: auto; }
+  .ok { color: var(--ink); font-weight: 700; }
+  .ok::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--ok); margin-right: 8px; }
+
+  .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .case { padding: 18px 20px; border-top: 4px solid var(--ring); }
+  .case.hack { border-top-color: var(--warn); }
+  .case h3 { font: 700 19px/1.2 var(--din); margin: 0 0 8px; }
+  .case p { color: var(--dim); font-size: 14px; margin: 0; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 18px; padding: 18px 0; border-bottom: 1px solid var(--seam); }
+  ol.steps > li::before { content: counter(s); width: 34px; height: 34px; display: grid; place-items: center; font: 700 17px/1 var(--din); box-shadow: inset 0 0 0 2px var(--ink); }
+  ol.steps strong { display: block; font: 700 20px/1.2 var(--din); margin-bottom: 4px; }
+  ol.steps p { color: var(--mid); margin: 0 0 6px; }
+  ol.steps .time { font: 700 11px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); white-space: nowrap; padding-top: 8px; }
+  ol.steps .only { display: inline-block; font: 700 10px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; background: var(--warn); color: #fff; padding: 5px 7px; margin-bottom: 8px; }
+  .prompt { margin-top: 8px; padding: 12px 14px; white-space: pre-wrap; }
+
+  a[target="_blank"]::after { content: " \2197"; font-size: .8em; }
+  ul.todo { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--seam); }
+  ul.todo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--seam); }
+  ul.todo label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--ink); cursor: pointer; }
+  ul.todo input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ink); cursor: pointer; }
+  ul.todo input:checked + span { color: var(--mid); text-decoration: line-through; }
+  ul.todo small { display: block; color: var(--mid); font-size: 14px; text-decoration: none; }
+  ul.todo .where { font: 700 11px/1.2 var(--din); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; padding-top: 4px; }
+  ul.todo .where a { text-decoration: none; border-bottom: 1px solid currentColor; }
+  .progress { font: 700 11px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-top: 10px; }
+  .soon { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; margin-top: 10px; align-items: start; }
+  .thumb { display: grid; align-content: center; gap: 4px; width: 200px; height: 140px; padding: 18px; background: #f4f2ec; color: #17181a; border: 1px solid var(--seam); text-decoration: none; }
+  .thumb:hover { outline: 2px solid var(--caut); }
+  .thumb .t-light { font: 700 8px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: #5d5f60; display: flex; align-items: center; gap: 6px; }
+  .thumb .t-light::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #c98a12; }
+  .thumb b { font: 700 28px/1 var(--din); letter-spacing: -.02em; margin-top: 4px; }
+  .thumb .t-site { font-size: 11px; color: #5d5f60; }
+  .thumb .t-line { height: 1px; background: #17181a; margin-top: 10px; }
+  .soon ol { margin: 0; padding-left: 20px; color: var(--mid); }
+  .soon ol li { margin-bottom: 4px; }
+  .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tool { padding: 20px 22px; }
+  .tool h3 { font: 700 19px/1.2 var(--din); margin: 6px 0 8px; }
+  .tool p { color: var(--dim); font-size: 14px; margin: 0 0 10px; }
+  .tool .picks { font-size: 14px; color: var(--mark); margin: 0; }
+  .tool .picks a { color: var(--mark); }
+  .tool .have { font: 700 10px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; color: var(--ok); }
+  .tool .have.no { color: var(--caut); }
+  ul.check { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+  ul.check li { break-inside: avoid; padding: 9px 0 9px 28px; position: relative; border-bottom: 1px solid var(--seam); color: var(--mid); }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 12px; width: 15px; height: 15px; box-shadow: inset 0 0 0 2px var(--ink); }
+
+  .log { padding: 6px 22px; }
+  .log table td, .log table th { border-bottom-color: var(--rule); color: var(--dim); }
+  .log table td:first-child { color: var(--mark); white-space: nowrap; font: 13px/1.45 var(--mono); }
+  .log thead th { color: var(--dim); }
+
+  .note { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--seam); font-size: 13px; color: var(--mid); }
+
+  @media (max-width: 760px) {
+    .doc { padding: 24px 20px 32px; }
+    .title { grid-template-columns: 1fr; }
+    .glance, .cases { grid-template-columns: 1fr 1fr; }
+    ul.check { columns: 1; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .soon { grid-template-columns: 1fr; }
+    ul.todo li { grid-template-columns: 1fr; }
+    ul.todo .where { padding-left: 32px; }
+    ol.steps > li { grid-template-columns: 40px minmax(0, 1fr); }
+    ol.steps .time { grid-column: 2; padding-top: 0; }
+  }
+  @media print {
+    :root, [data-theme="dark"] { --page: #fff; --panel: #fff; --ink: #000; --mid: #333; --seam: #bbb; }
+    .sample, .tools, .thumb { display: none; }
+    a[target="_blank"]::after { content: " (" attr(href) ")"; font-size: .75em; }
+    .doc { border: 0; width: 100%; margin: 0; padding: 0; }
+    .glass { background: #fff !important; color: #000 !important; border: 1px solid #999; }
+    .glass .plac, .glass small, .case p, .log table td { color: #333 !important; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<div class="sample" role="note">Sample only. The site, people and dates are fictional. Site Vault is planned, not yet available.</div>
+
+<main class="doc">
+  <div class="tools">
+    <a class="back" href="index.html#vault">← Back to Arkyser</a>
+    <button type="button" onclick="window.print()">Print or save as PDF</button>
+  </div>
+
+  <div class="title">
+    <div>
+      <span class="plac">Site Vault · Recovery plan</span>
+      <h1>Harbor Lane Bakery</h1>
+      <p class="sub mono">harborlane.example · vault copy from 12 Dec 2026, 06:00 UTC</p>
+    </div>
+    <span class="lamp">Copy checked healthy</span>
+  </div>
+
+  <div class="glance">
+    <div class="glass"><span class="plac">Owner</span><b>A. Rivera</b><small>Contact on file</small></div>
+    <div class="glass"><span class="plac">Representatives</span><b>2 named</b><small>J. Chen, M. Okafor. ID checked</small></div>
+    <div class="glass"><span class="plac">Copies kept</span><b>26</b><small>Daily, weekly and monthly</small></div>
+    <div class="glass"><span class="plac">Restore time</span><b>About 2 hours</b><small>For someone comfortable with an AI coding tool</small></div>
+  </div>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="n">01</span> Which situation are you in?</h2>
+    <p class="muted">Pick the one that fits. The steps below mark anything that only applies to one case.</p>
+    <div class="cases">
+      <div class="glass case"><h3>The site is down</h3><p>Pages won't load or show errors, and nothing suggests anyone broke in. Usually the host, the database or an expired domain.</p></div>
+      <div class="glass case hack"><h3>The site was hacked</h3><p>Strange pages, redirects to other sites, new admin users, or a warning from Google. Treat every key and password as stolen.</p></div>
+      <div class="glass case"><h3>The owner can't act</h3><p>The site may be fine, but the owner is unreachable or unable to manage it. A representative takes over running it.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="n">02</span> What's in this vault copy</h2>
+    <div class="wrap">
+      <table>
+        <thead><tr><th scope="col">Piece</th><th scope="col">Where it came from</th><th scope="col">Copy</th><th scope="col">Checked</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Code</th><td><a href="https://github.com" target="_blank" rel="noopener">GitHub</a> repository <span class="mono">harborlane/site</span></td><td class="mono">commit 4f2a9c1</td><td class="ok">Builds</td></tr>
+          <tr><th scope="row">Database</th><td>Supabase project export</td><td>18 tables, 41,208 rows</td><td class="ok">Opens</td></tr>
+          <tr><th scope="row">Uploaded files</th><td>Supabase storage (photos, menu PDFs)</td><td>312 files</td><td class="ok">Complete</td></tr>
+          <tr><th scope="row">Domain settings</th><td>Cloudflare DNS export</td><td>9 records</td><td class="ok">Matches live</td></tr>
+          <tr><th scope="row">Secret keys</th><td>Entered by the owner</td><td>6 keys, sealed separately</td><td class="ok">Present</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3"><span class="n">03</span> Services the site depends on</h2>
+    <p class="muted">Each one is a separate account. To restore, you need to be able to sign in to it, or create a new one.</p>
+    <div class="wrap">
+      <table>
+        <thead><tr><th scope="col">Service</th><th scope="col">What it does here</th><th scope="col">Account held by</th><th scope="col">If you can't get in</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://vercel.com/dashboard" target="_blank" rel="noopener">Vercel</a></th><td>Hosts the website</td><td>Owner; J. Chen is a team member</td><td>Create a new account and deploy the vault code (step 4)</td></tr>
+          <tr><th scope="row"><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a></th><td>Database, sign-in and file storage</td><td>Owner</td><td>Create a new project and import the vault copy (step 3)</td></tr>
+          <tr><th scope="row"><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a></th><td>Domain name and DNS</td><td>Owner</td><td>Registrar account recovery needs the owner or legal papers. See step 6</td></tr>
+          <tr><th scope="row"><a href="https://dashboard.stripe.com" target="_blank" rel="noopener">Stripe</a></th><td>Online cake orders</td><td>Owner (business account)</td><td>Only the business owner can recover it. Orders can be paused meanwhile</td></tr>
+          <tr><th scope="row"><a href="https://resend.com" target="_blank" rel="noopener">Resend</a></th><td>Order confirmation emails</td><td>Owner</td><td>Create a new account and replace the key (step 5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4"><span class="n">04</span> Restore steps</h2>
+    <ol class="steps">
+      <li><div><strong>Put up a "back soon" page</strong><p>So customers aren't sent to a broken or hacked site while you work. This vault includes a ready-made <a href="back-soon/index.html">Back soon page</a>, already filled in with "Harbor Lane Bakery".</p>
+        <div class="soon">
+          <a class="thumb" href="back-soon/index.html" aria-label="Open the Back soon page"><span class="t-light">Temporarily offline</span><b>Back soon.</b><span class="t-site">Harbor Lane Bakery</span><span class="t-line"></span></a>
+          <ol>
+            <li>On <a href="https://github.com/new" target="_blank" rel="noopener">GitHub</a>, create a private repository called <span class="mono">back-soon</span> and upload the two files from the vault's <span class="mono">back-soon</span> folder.</li>
+            <li>In <a href="https://vercel.com/new" target="_blank" rel="noopener">Vercel</a>, import that repository and deploy it. No settings to change.</li>
+            <li>In the new project's Settings → Domains, add <span class="mono">harborlane.example</span> and accept moving it over.</li>
+            <li>When the site is restored (step 7), move the domain back the same way.</li>
+          </ol>
+        </div></div><span class="time">10 min</span></li>
+      <li><div><span class="only">Hacked only</span><strong>Change every key and password first</strong><p>Assume all of them are stolen. Do this <em>before</em> restoring, or the attacker can walk straight back in. Tick each one off as you go; write the new keys straight into Vercel in step 5, never into an email or chat.</p>
+        <ul class="todo" id="keys">
+          <li><label><input type="checkbox"><span>The owner's email account<small>Change its password first. Whoever controls this email can reset every other account below.</small></span></label><span class="where">&nbsp;</span></li>
+          <li><label><input type="checkbox"><span>GitHub: password, two-step sign-in, access tokens<small>Also remove any collaborators or deploy keys you don't recognise.</small></span></label><span class="where"><a href="https://github.com/settings/security" target="_blank" rel="noopener">GitHub security</a></span></li>
+          <li><label><input type="checkbox"><span>Vercel: sign-in, access tokens, team members<small>Delete every access token and remove anyone you don't recognise from the team.</small></span></label><span class="where"><a href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Vercel tokens</a></span></li>
+          <li><label><input type="checkbox"><span>Supabase: database password and API keys<small>In the project's settings, reset the database password and create new API keys.</small></span></label><span class="where"><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a></span></li>
+          <li><label><input type="checkbox"><span>Cloudflare: password, two-step sign-in, API tokens<small>Delete API tokens you don't recognise. Check no DNS records were changed.</small></span></label><span class="where"><a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">Cloudflare tokens</a></span></li>
+          <li><label><input type="checkbox"><span>Stripe: secret key and webhook secret<small>Roll the secret key, then roll the webhook signing secret.</small></span></label><span class="where"><a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">Stripe keys</a></span></li>
+          <li><label><input type="checkbox"><span>Resend: API key<small>Create a new key and delete the old one.</small></span></label><span class="where"><a href="https://resend.com/api-keys" target="_blank" rel="noopener">Resend keys</a></span></li>
+          <li><label><input type="checkbox"><span>Two-step sign-in is on for every account above<small>An authenticator app is safer than text messages.</small></span></label><span class="where">&nbsp;</span></li>
+        </ul>
+        <p class="progress" id="keys-progress" aria-live="polite">0 of 8 done</p></div><span class="time">30 min</span></li>
+      <li><div><strong>Restore the database</strong><p>In <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a>, create a fresh project (don't reuse a hacked one), then import <span class="mono">database.sql</span> and the <span class="mono">storage/</span> folder from the vault.</p>
+        <div class="glass prompt mono">Paste into your AI coding tool: "I have a Postgres export called database.sql and a folder of files called storage. Walk me step by step through importing both into a new Supabase project, and how to check every table came across."</div></div><span class="time">25 min</span></li>
+      <li><div><strong>Deploy the code from the vault</strong><p>Use the vault's code copy, not whatever is live now. Push it to a new <a href="https://github.com/new" target="_blank" rel="noopener">GitHub repository</a> and import that into <a href="https://vercel.com/new" target="_blank" rel="noopener">Vercel</a>.</p></div><span class="time">20 min</span></li>
+      <li><div><strong>Add the secret keys</strong><p>In <a href="https://vercel.com/dashboard" target="_blank" rel="noopener">Vercel</a>'s environment settings (project Settings → Environment Variables), add each key by name. Use the sealed values from the vault, or the new ones from step 2 if the site was hacked.</p><p class="mono">SUPABASE_URL · SUPABASE_ANON_KEY · SUPABASE_SERVICE_ROLE_KEY · STRIPE_SECRET_KEY · STRIPE_WEBHOOK_SECRET · RESEND_API_KEY</p></div><span class="time">15 min</span></li>
+      <li><div><strong>Point the domain at the restored site</strong><p>In <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a>, compare the DNS records with the vault export and update the website records to the new Vercel project. Changes can take up to an hour to reach everyone.</p></div><span class="time">15 min</span></li>
+      <li><div><strong>Check it, then tell Arkyser</strong><p>Work through the checklist below, then run a fresh Arkyser check. When it passes, the next vault copy is saved automatically.</p></div><span class="time">15 min</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5"><span class="n">05</span> After-restore checklist</h2>
+    <ul class="check">
+      <li>Home, menu, order and contact pages load</li>
+      <li>Security padlock shows in the browser</li>
+      <li>A test order goes through in Stripe test mode</li>
+      <li>The order confirmation email arrives</li>
+      <li>Staff can sign in to the admin page</li>
+      <li>Menu photos and PDFs display</li>
+      <li>No unknown admin users (hacked case)</li>
+      <li>Arkyser's daily check shows all green</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s6">
+    <h2 id="s6"><span class="n">06</span> Release record</h2>
+    <p class="muted">Every request, notice, approval and release is recorded here, and the owner can see it at any time.</p>
+    <div class="glass log">
+      <div class="wrap">
+        <table>
+          <thead><tr><th scope="col">When (UTC)</th><th scope="col">What happened</th></tr></thead>
+          <tbody>
+            <tr><td>14 Dec 09:12</td><td>J. Chen requested a full release. Reason given: site showing a hacked page; owner travelling and unreachable.</td></tr>
+            <tr><td>14 Dec 09:12</td><td>Notice sent to A. Rivera (email, text), J. Chen and M. Okafor. Waiting period of 72 hours started.</td></tr>
+            <tr><td>14 Dec 09:40</td><td>Call-back to J. Chen on the number registered at sign-up. Identity confirmed.</td></tr>
+            <tr><td>15 Dec 16:05</td><td>M. Okafor approved (second approval needed for a full release).</td></tr>
+            <tr><td>17 Dec 09:12</td><td>Waiting period ended with no objection from the owner.</td></tr>
+            <tr><td>17 Dec 09:15</td><td>Vault copy of 12 Dec released to J. Chen. Key shares combined; Arkyser could not open it alone.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s7">
+    <h2 id="s7"><span class="n">07</span> Be ready for next time</h2>
+    <p class="muted">Tools that make the next recovery faster, or stop it being needed. The labels show what Harbor Lane Bakery already has. Arkyser has no business relationship with these companies and earns nothing if you use them.</p>
+    <div class="tools-grid">
+      <div class="glass tool"><span class="have no">Not set up</span><h3>Password manager with emergency access</h3><p>One safe place for every password and key, shared with the people who may need to step in. Both of these let a trusted person get in if you can't.</p><p class="picks"><a href="https://1password.com" target="_blank" rel="noopener">1Password</a>: shared vaults with your partner or representatives, plus a printable Emergency Kit. &nbsp;·&nbsp; <a href="https://bitwarden.com" target="_blank" rel="noopener">Bitwarden</a>: Emergency Access lets a trusted contact request entry after a waiting period you set (paid plans).</p></div>
+      <div class="glass tool"><span class="have">On for 4 of 6</span><h3>Two-step sign-in on every account</h3><p>A code from an app, not a text message, for email, GitHub, Vercel, Supabase, Cloudflare and Stripe. Store the backup codes in your password manager.</p><p class="picks">Use the authenticator built into 1Password or Bitwarden, or Google Authenticator or Microsoft Authenticator.</p></div>
+      <div class="glass tool"><span class="have no">Not set up</span><h3>Hardware security keys</h3><p>A small physical key that stops phishing completely. Worth it for the accounts that unlock everything else: email, GitHub and your domain.</p><p class="picks"><a href="https://www.yubico.com" target="_blank" rel="noopener">YubiKey</a>. Buy two: one to carry, one stored somewhere safe.</p></div>
+      <div class="glass tool"><span class="have no">Not set up</span><h3>A plan for your email account</h3><p>Your email can reset every other password, so decide who can reach it if something happens to you.</p><p class="picks"><a href="https://myaccount.google.com/inactive" target="_blank" rel="noopener">Google Inactive Account Manager</a> for Gmail and Google Workspace. Apple Legacy Contact, in your Apple Account settings, for iCloud Mail.</p></div>
+      <div class="glass tool"><span class="have">On</span><h3>Domain lock and auto-renew</h3><p>No new vendor needed. At your domain registrar, turn on auto-renew and transfer lock so the domain can't lapse or be moved without you.</p><p class="picks">Already available in <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a>, where this domain is registered.</p></div>
+      <div class="glass tool"><span class="have no">Not set up</span><h3>Error alerts from inside the site</h3><p>Arkyser watches from the outside. An error tracker tells you when the site breaks for a visitor even though it looks up.</p><p class="picks"><a href="https://sentry.io" target="_blank" rel="noopener">Sentry</a> has a free plan and works with most AI-built sites.</p></div>
+    </div>
+  </section>
+
+  <p class="note">This plan is drafted by Arkyser from the vault contents and confirmed by the site owner. It is guidance, not a guarantee: always keep the original vault copy untouched until the restored site is confirmed working. Sample document; Harbor Lane Bakery and everyone named here are fictional.</p>
+</main>
+<script>
+  // Counts ticked items in the step 2 checklist. Nothing is saved or sent anywhere.
+  (function () {
+    var boxes = document.querySelectorAll("#keys input");
+    var out = document.getElementById("keys-progress");
+    function count() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      out.textContent = n + " of " + boxes.length + " done" + (n === boxes.length ? ". Safe to start restoring." : "");
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", count); });
+  })();
+</script>
+</body>
+</html>
