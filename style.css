@@ -98,7 +98,7 @@ main [id]{scroll-margin-top:84px}
    of the product cropped by the bottom edge. The others follow in a quiet row with their logos. */
 .brand{display:flex;align-items:center;gap:14px}
 .logo{flex:none;width:48px;height:48px;display:grid;place-items:center}
-.logo-compositr{background:var(--paper);color:var(--rust);font:600 34px/1 var(--f-text)}
+.logo-compositr{padding-top:7px;background:var(--paper);color:var(--rust);font:600 34px/1 var(--f-text)}
 .logo-fulcra{background:var(--navy);color:var(--cyan);font:800 30px/1 var(--f-display);box-shadow:inset 0 0 0 1px rgba(244,239,228,.25)}
 .status{font:600 14px/1.3 var(--f-display)}
 .featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1404px;margin-inline:auto;padding-inline:var(--gutter)}

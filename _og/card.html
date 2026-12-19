@@ -3,29 +3,36 @@
      Rebuild with headless Edge, e.g.:
      msedge --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=og-image.png _og/card.html
      Then raise the ?v= number on the og:image and twitter:image lines in index.html so apps fetch the new picture.
-     To show a brand, add or remove its <div class="b"> block below. Colours match style.css. -->
+     Featured brands are the .f blocks, the others the .s blocks. Colours and logos match the home page.
+     Status labels are left out on purpose: they change, and shared links keep old pictures for a long time. -->
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:opsz,wght@6..72,600&display=block">
 <style>
+*{box-sizing:border-box}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0c1a26;color:#f4efe4;font-family:"Archivo","Arial Black",sans-serif}
-.card{display:grid;grid-template-rows:1fr 150px;height:630px}
-.top{padding:50px 64px 0;display:grid;grid-template-rows:auto 1fr;gap:34px}
+.card{height:630px;padding:42px 48px 0;display:grid;grid-template-rows:auto 1fr 176px 104px}
 .wide{font-stretch:125%;font-weight:800;text-transform:uppercase}
-.mark{font-size:34px;letter-spacing:.1em;color:#ff7a1a}
-h1{margin:0;font-size:60px;line-height:1;letter-spacing:-.01em}
+.mark{font-size:34px;line-height:1;letter-spacing:.1em;color:#ff7a1a}
+h1{margin:0;align-self:center;font-size:54px;line-height:1.04;letter-spacing:-.01em}
 h1 mark{background:#ff7a1a;color:#0c1a26;padding:0 .12em}
-.brands{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.b{background:var(--c);color:#0c1a26;padding:34px 40px 0;display:grid;align-content:start;gap:12px}
-.b small{font:700 16px/1 "Archivo",sans-serif;font-stretch:110%;letter-spacing:.14em;text-transform:uppercase}
-.b div{font-size:32px;line-height:1.02}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{background:var(--c);color:#fff;display:flex;align-items:center;gap:22px;padding:0 30px;font-size:40px;line-height:1}
+.logo{flex:none;width:96px;height:96px;display:grid;place-items:center}
+.c{padding-top:14px;background:#f4efe4;color:#9c4a22;font:600 68px/1 "Newsreader",Georgia,serif}
+.more{display:flex;justify-content:space-between;align-items:center}
+.s{display:flex;align-items:center;gap:16px;font-size:24px}
+.s .logo{width:52px;height:52px}
+.fu{color:#4cc8e6;font:800 32px/1 "Archivo",sans-serif;box-shadow:inset 0 0 0 1px rgba(244,239,228,.3)}
 </style></head><body><div class="card">
-<div class="top">
-  <div class="mark wide">Proctre</div>
-  <h1 class="wide">Get plain-language<br>tools that put you<br><mark>in charge</mark> of your<br>money, time and habits.</h1>
+<div class="mark wide">Proctre</div>
+<h1 class="wide">Get plain-language<br>tools that put you<br><mark>in charge</mark> of your<br>money, time and habits.</h1>
+<div class="feat">
+  <div class="f wide" style="--c:#9c4a22"><span class="logo c">C</span>Compositr</div>
+  <div class="f wide" style="--c:#0d6e6d"><img class="logo" src="../img/working-dollars-logo.svg" alt=""><span>Working<br>Dollars</span></div>
 </div>
-<div class="brands">
-  <div class="b" style="--c:#a592ff"><small>Online now</small><div class="wide">Compositr</div></div>
-  <div class="b" style="--c:#3fd68a"><small>On standby</small><div class="wide">Working Dollars</div></div>
-  <div class="b" style="--c:#4cc8e6"><small>Early release</small><div class="wide">Fulcra</div></div>
+<div class="more">
+  <div class="s wide"><img class="logo" src="../arkyser/logo/icon.svg" alt="">Arkyser</div>
+  <div class="s wide"><span class="logo fu">F</span>Fulcra</div>
+  <div class="s wide"><img class="logo" src="../img/evidence-weighed-logo.svg" alt="">Evidence Weighed</div>
 </div>
 </div></body></html>
