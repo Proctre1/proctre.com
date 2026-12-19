@@ -1,6 +1,6 @@
 # proctre.com
 
-The public website for Proctre LLC and its brands: Compositr, Working Dollars, Fulcra and Evidence Weighed.
+The public website for Proctre LLC and its brands: Compositr, Arkyser, Working Dollars, Fulcra and Evidence Weighed.
 Plain static files: no build step, no framework, no package manager.
 
 ## Publishing
