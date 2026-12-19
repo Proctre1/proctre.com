@@ -3,478 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arkyser: your site, watched every day</title>
-<meta name="description" content="Daily health, speed and search checks for sites built with AI tools. Plain-English findings with a fix you can paste into your AI coding tool.">
+<title>Arkyser: lock the doors on the site you built with AI</title>
+<meta name="description" content="A free path for building a business with AI tools. Daily site checks, alerts and a Recovery Kit are in testing.">
 <meta name="robots" content="noindex">
-<!-- IN DEVELOPMENT. Shown at proctre.com/arkyser, labelled "In development" and kept out of
-     search engines (noindex). Before a full launch: remove noindex, wire the early-access form,
-     add a privacy policy and terms, and have the Site Vault wording reviewed by a lawyer. -->
-<script>
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  })();
-</script>
-<style>
-  /* Same system as the approved dashboard: instruments are always black glass,
-     the panel is grey by day and black by night, amber and red only mean "needs you". */
-  :root {
-    --din: "Bahnschrift", "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-    --text: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
-    --page: #b3b7b4; --panel: #c9ccc9; --ink: #131415; --mid: #474b4b; --seam: #a1a5a2;
-    --glass: #050505; --mark: #f1ecdf; --dim: #8f8b7f; --ring: #2b2b2b; --rule: #1d1d1c;
-    --ok: #35d07a; --caut: #ffb020; --warn: #ff3b30;
-  }
-  [data-theme="dark"] { --page: #000; --panel: #0d0e0f; --ink: #ebe8de; --mid: #96958e; --seam: #25272a; }
-  * { box-sizing: border-box; }
-  html { color-scheme: light dark; scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 var(--text); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--caut); outline-offset: 3px; }
-  .plac { font: 700 11px/1.2 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
-  .glass { background: var(--glass); color: var(--mark); }
-  .glass .plac { color: var(--dim); }
-
-  .draft { background: var(--caut); color: #171103; text-align: center; font: 700 12px/1.2 var(--din); letter-spacing: .14em; text-transform: uppercase; padding: 9px 16px; }
-
-  .panel { position: relative; width: min(1180px, 100% - 32px); margin: 16px auto; background: var(--panel); border: 1px solid var(--seam); padding: 0 48px 48px; }
-  .screw { position: absolute; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--mid); }
-  .screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 4px; height: 1px; background: var(--mid); rotate: 35deg; }
-  .screw.tl { top: 10px; left: 10px; } .screw.tr { top: 10px; right: 10px; }
-  .screw.bl { bottom: 10px; left: 10px; } .screw.br { bottom: 10px; right: 10px; }
-
-  header { position: sticky; top: 0; z-index: 10; background: var(--panel); display: flex; align-items: center; gap: 32px; padding: 22px 0 16px; border-bottom: 1px solid var(--seam); }
-  header.scrolled { box-shadow: 0 10px 18px -14px rgba(0, 0, 0, .55); }
-  .mark { font: 700 28px/1 var(--din); text-decoration: none; }
-  nav { display: flex; gap: 24px; margin-right: auto; flex-wrap: wrap; }
-  nav a { font: 700 12px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); text-decoration: none; padding: 6px 0; }
-  nav a:hover { color: var(--ink); }
-  .theme { display: grid; grid-template-columns: 1fr 1fr; background: var(--glass); padding: 3px; }
-  .theme button { font: 700 11px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 8px 12px; }
-  .theme button[aria-pressed="true"] { background: var(--mark); color: #050505; }
-
-  section { padding-top: 88px; scroll-margin-top: 40px; }
-  h1 { font: 700 clamp(44px, 7vw, 96px)/.92 var(--din); letter-spacing: -.02em; margin: 16px 0 24px; }
-  h1 span { display: block; }
-  h2 { font: 700 clamp(32px, 4vw, 52px)/1 var(--din); letter-spacing: -.01em; margin: 12px 0 18px; max-width: 18ch; }
-  h3 { font: 700 26px/1.1 var(--din); margin: 0 0 8px; }
-  .lede { font-size: 19px; color: var(--mid); max-width: 46ch; margin: 0; }
-  p { margin: 0 0 12px; }
-  .muted { color: var(--mid); }
-
-  .btn { display: inline-block; font: 700 13px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 17px 22px; background: var(--ink); color: var(--panel); border: 2px solid var(--ink); }
-  .btn:hover { background: transparent; color: var(--ink); }
-  .btn.ghost { background: transparent; color: var(--ink); }
-  .btn.ghost:hover { background: var(--ink); color: var(--panel); }
-  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
-
-  /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 56px; align-items: center; padding: 64px 0 24px; }
-  .lamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px; }
-  .cell { min-height: 118px; padding: 14px 12px 12px; display: grid; align-content: space-between; gap: 10px; border: 1px solid var(--ring); color: var(--dim); }
-  .cell small { font: 700 11px/1.2 var(--din); letter-spacing: .1em; text-transform: uppercase; }
-  .cell b { font: 700 22px/1 var(--din); letter-spacing: .03em; text-transform: uppercase; }
-  .cell i { font: 700 normal 10px/1.25 var(--din); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-  .cell.ok b { color: var(--ok); }
-  .cell.caut { background: var(--caut); color: #171103; border-color: var(--caut); }
-  .cell.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
-  .caption { font-size: 13px; color: var(--mid); margin-top: 10px; }
-
-  /* ARK: Alert, Remedy, Keep. Letters stay in the panel's ink, never amber:
-     amber and red are reserved for site state. */
-  .say { font: 700 14px/1 var(--din); letter-spacing: .08em; white-space: nowrap; }
-  .say b { color: var(--ink); }
-  .arkline { font: 700 15px/1.2 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); margin: 22px 0 0; }
-  .arkline b { color: var(--ink); }
-  .ark { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .ark a { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; text-decoration: none; border-top: 4px solid var(--ring); }
-  .ark a:hover { border-top-color: var(--mark); }
-  .ark .letter { font: 700 112px/.8 var(--din); color: var(--mark); }
-  .ark h3 { font-size: 30px; margin: 10px 0 0; color: var(--mark); }
-  .ark p { color: var(--dim); font-size: 16px; margin: 0; flex: 1; }
-  .ark .st { margin: 0; }
-  .ark .more { font: 700 11px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-  .ark a:hover .more { color: var(--mark); }
-  .tick { font: 700 11px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
-  .tick b { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; background: var(--ink); color: var(--panel); letter-spacing: 0; font-size: 13px; }
-  .arkset { display: flex; gap: 4px; align-items: center; }
-  .arkset b { display: grid; place-items: center; width: 30px; height: 30px; font: 700 15px/1 var(--din); background: var(--mark); color: #050505; }
-  .arkset b.off { background: none; color: var(--dim); box-shadow: inset 0 0 0 1.5px var(--ring); }
-  .arkset small { font: 700 11px/1.2 var(--din); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-left: 8px; }
-
-  /* Problem */
-  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--ink); }
-  .three > div { padding: 24px 24px 8px 0; }
-  .three > div + div { padding-left: 24px; border-left: 1px solid var(--seam); }
-  .three .n { font: 700 13px/1 var(--din); letter-spacing: .14em; color: var(--mid); display: block; margin-bottom: 14px; }
-
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .step { padding: 24px; }
-  .step .big { font: 700 64px/1 var(--din); color: var(--caut); display: block; margin-bottom: 18px; }
-  .step p { color: var(--dim); font-size: 16px; }
-  .step code { font: 14px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--mark); display: block; margin-top: 12px; padding: 12px; border: 1px solid var(--ring); white-space: pre; overflow-x: auto; }
-
-  /* Checks */
-  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
-  .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--seam); }
-  .list strong { font: 700 20px/1.2 var(--din); }
-  .list span { grid-column: 1; color: var(--mid); font-size: 15px; }
-  .tag { grid-column: 2; grid-row: 1 / span 2; align-self: start; font: 700 11px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; border: 1px solid currentColor; white-space: nowrap; }
-  .tag.now { color: var(--ink); }
-  .tag.soon { color: var(--mid); border-style: dashed; }
-
-  /* Honest comparison with the builders */
-  .compare-wrap { overflow-x: auto; border-top: 3px solid var(--ink); }
-  table.compare { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 15px; }
-  .compare th, .compare td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--seam); }
-  .compare thead th { font: 700 12px/1.2 var(--din); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
-  .compare tbody th { font: 700 17px/1.25 var(--din); width: 20%; }
-  .compare td { color: var(--mid); }
-  .compare .yes { color: var(--ink); font-weight: 700; }
-  .compare .us { background: var(--glass); color: var(--dim); padding-left: 14px; padding-right: 14px; }
-  .compare thead th.us { color: var(--caut); border-bottom-color: var(--caut); }
-  .compare tbody td.us { border-bottom-color: var(--rule); }
-  .st { display: table; font: 700 10px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; padding: 5px 7px; margin-bottom: 6px; border: 1px solid currentColor; }
-  .st.now { color: var(--ok); }
-  .st.soon { color: var(--mark); border-style: dashed; }
-  .gaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 28px; }
-  .gap { padding: 22px 24px; }
-  .gap h3 { font-size: 21px; }
-  .gap p { color: var(--dim); font-size: 15px; margin: 0; }
-  .gap .who { color: var(--caut); font: 700 11px/1.2 var(--din); letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 10px; }
-  .sources { font-size: 13px; color: var(--mid); margin-top: 18px; }
-  .sources a { color: var(--mid); }
-
-  /* Finding example */
-  .finding { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; }
-  .card { padding: 26px; }
-  .card .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .lamp { font: 700 12px/1 var(--din); letter-spacing: .12em; text-transform: uppercase; padding: 8px 10px; background: var(--caut); color: #171103; white-space: nowrap; }
-  .card h3 { font-size: 30px; margin-top: 8px; }
-  .card .why { color: var(--dim); margin: 14px 0 20px; font-size: 16px; }
-  .prompt { border: 1px solid var(--ring); padding: 16px; font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--mark); white-space: pre-wrap; }
-  .copy { margin-top: 12px; font: 700 12px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; padding: 12px 14px; background: var(--mark); color: #050505; }
-
-  /* Vault */
-  .vault { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; }
-  .rules { padding: 8px 26px; }
-  .rules li { padding: 16px 0; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 16px; }
-  .rules li:last-child { border-bottom: 0; }
-  .rules li strong { display: block; color: var(--mark); font: 700 19px/1.2 var(--din); margin-bottom: 4px; }
-  .rules ol { list-style: none; margin: 0; padding: 0; }
-  .planned { display: inline-block; font: 700 11px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; padding: 7px 9px; border: 1px dashed var(--mid); color: var(--mid); }
-
-  /* Plans */
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
-  .plan { padding: 28px 26px; display: flex; flex-direction: column; gap: 16px; border-top: 4px solid var(--ring); }
-  .plan.step-up { border-top-color: var(--caut); }
-  .plan h3 { font-size: 30px; margin: 0; }
-  .plan .for { color: var(--dim); font-size: 15px; margin: 0; }
-  .plan .price { font: 700 15px/1.2 var(--din); letter-spacing: .06em; text-transform: uppercase; color: var(--mark); padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .plan ul { list-style: none; margin: 0; padding: 0; flex: 1; }
-  .plan li { padding: 9px 0 9px 22px; position: relative; color: var(--dim); font-size: 15px; border-bottom: 1px solid var(--rule); }
-  .plan li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 9px; height: 9px; background: var(--ok); }
-  .plan li.later::before { background: none; box-shadow: inset 0 0 0 1.5px var(--dim); }
-  .plan li.first { color: var(--mark); font-weight: 700; padding-left: 0; }
-  .plan li.first::before { display: none; }
-  .plan .needs { font-size: 13px; color: var(--dim); margin: 0; }
-  .plan .btn { background: var(--mark); color: #050505; border-color: var(--mark); text-align: center; }
-  .plan .btn:hover { background: transparent; color: var(--mark); }
-  .plan.step-up .btn { background: var(--caut); border-color: var(--caut); color: #171103; }
-  .plan.step-up .btn:hover { background: transparent; color: var(--caut); }
-  .key { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--mid); margin-top: 16px; }
-  .key span { display: inline-flex; align-items: center; gap: 8px; }
-  .key i { width: 9px; height: 9px; display: inline-block; background: var(--ok); }
-  .key i.later { background: none; box-shadow: inset 0 0 0 1.5px var(--mid); }
-
-  /* FAQ */
-  .faq { border-top: 3px solid var(--ink); max-width: 820px; }
-  details { border-bottom: 1px solid var(--seam); padding: 18px 0; }
-  summary { font: 700 21px/1.25 var(--din); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--mid); }
-  details[open] summary::after { content: "–"; }
-  details p { margin: 12px 0 0; color: var(--mid); max-width: 64ch; }
-
-  /* Sign-up */
-  .join { padding: 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
-  .join h2 { color: var(--mark); margin-top: 8px; }
-  .join p { color: var(--dim); margin: 0; max-width: 52ch; }
-  .join .btn { background: var(--caut); color: #171103; border-color: var(--caut); }
-  .join .btn:hover { background: transparent; color: var(--caut); }
-
-  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--seam); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--mid); }
-
-  @media (max-width: 900px) {
-    .panel { padding: 0 22px 32px; }
-    header { flex-wrap: wrap; gap: 16px; }
-    nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 20px; scrollbar-width: none; }
-    nav a { white-space: nowrap; }
-    header { padding: 14px 0 10px; }
-    .hero, .checks, .finding, .vault, .join { grid-template-columns: 1fr; gap: 32px; }
-    .three, .steps, .gaps, .plans, .ark { grid-template-columns: 1fr; }
-    .ark .letter { font-size: 80px; }
-    .three > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--seam); }
-    section { padding-top: 64px; }
-  }
-</style>
+<script src="theme.js"></script>
+<link rel="icon" href="logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-512.png">
+<link rel="stylesheet" href="arkyser.css">
 </head>
 <body>
-<div class="draft" role="note">In development. Arkyser is not available yet, and sign-up is not open.</div>
+<div class="draft" role="note">In development. The starter path is open and free. Site checks aren't open yet.</div>
 
 <div class="panel">
   <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
 
   <header>
-    <a class="mark" href="#top" id="top">Arkyser</a>
-    <nav aria-label="Sections">
-      <a href="#ark">ARK</a>
-      <a href="#how">How it works</a>
-      <a href="#checks">What we check</a>
-      <a href="#builders">Your builder</a>
-      <a href="#vault">Site Vault</a>
-      <a href="#plans">Plans</a>
+    <a class="mark" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M60 8 96 40V56H116C113 88 98 110 74 110H46C22 110 7 88 4 56H24V40ZM60 50A12 12 0 0 0 53 71.7L48 92H72L67 71.7A12 12 0 0 0 60 50Z"/></svg>Arkyser</a>
+    <nav aria-label="Main">
+      <a href="start.html">Start here</a>
+      <a href="#ready">What's ready</a>
+      <a href="security.html">Security</a>
+      <a href="plans.html">Plans</a>
       <a href="#faq">Questions</a>
+      <a href="account.html">Account</a>
     </nav>
-    <div class="theme" role="group" aria-label="Colour mode">
+    <div class="theme" role="group" aria-label="Color mode">
       <button type="button" data-set="light">Day</button>
       <button type="button" data-set="dark">Night</button>
     </div>
   </header>
 
-  <!-- Hero -->
   <div class="hero">
     <div>
-      <span class="plac">For sites built with Lovable, Bolt, v0, Cursor and Replit</span>
-      <h1><span>You shipped it.</span><span>We watch it.</span></h1>
-      <p class="lede">Arkyser <span class="say">(say <b>AR</b>-kye-zer)</span> checks your website every day for the quiet problems that cost you visitors: an expiring certificate, a page hidden from Google, a slowdown after your last change. When something needs you, you get one plain-English alert and a fix you can paste straight into your AI coding tool.</p>
+      <span class="plac">For websites and apps built with AI</span>
+      <h1><span>You and AI built the business.</span> <span>Did you lock the doors?</span></h1>
+      <p class="lede">Start with a free path that shows you which tools to use, what they cost and what can go wrong. Next, we're testing daily checks that tell you when your live site needs attention.</p>
       <p class="arkline"><b>A</b>lert · <b>R</b>emedy · <b>K</b>eep</p>
       <div class="ctas">
-        <a class="btn" href="#join">Join early access</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+        <a class="btn" href="start.html">Start free</a>
+        <a class="btn ghost" href="#ready">See what's ready</a>
       </div>
     </div>
     <div>
-      <div class="glass lamps" role="img" aria-label="Illustration: a panel of six sample sites. Four are fine, one has a certificate expiring in 6 days, one is hidden from Google.">
-        <div class="cell ok"><small>Shop</small><b>OK</b><i>All checks pass</i></div>
-        <div class="cell caut"><small>Portfolio</small><b>Cert</b><i>Expires in 6 days</i></div>
-        <div class="cell ok"><small>Booking</small><b>OK</b><i>All checks pass</i></div>
-        <div class="cell warn"><small>Blog</small><b>Hidden</b><i>Google told to skip it</i></div>
-        <div class="cell ok"><small>Landing</small><b>OK</b><i>All checks pass</i></div>
-        <div class="cell ok"><small>Docs</small><b>OK</b><i>All checks pass</i></div>
+      <div class="glass lamps" role="img" aria-label="Illustration: six checks on one sample site. Four are fine, the domain is unlocked, and fake email in its name is not blocked.">
+        <div class="cell ok"><small>Certificate</small><b>OK</b><i>Renews itself</i></div>
+        <div class="cell caut"><small>Domain lock</small><b>Off</b><i>Easier to move away</i></div>
+        <div class="cell ok"><small>Browser shields</small><b>OK</b><i>All in place</i></div>
+        <div class="cell warn"><small>Fake email</small><b>Open</b><i>Nothing blocks fakes</i></div>
+        <div class="cell ok"><small>Domain renewal</small><b>OK</b><i>293 days left</i></div>
+        <div class="cell ok"><small>Seen by Google</small><b>OK</b><i>Not hidden</i></div>
       </div>
-      <p class="caption">Illustration with sample sites. Each light stays dark until a site needs you.</p>
+      <p class="caption">Illustration with a sample site. Amber and red mean a door needs you.</p>
     </div>
   </div>
 
-  <!-- Problem -->
-  <section aria-labelledby="problem-h">
-    <span class="plac">The problem</span>
-    <h2 id="problem-h">AI builds the site in a weekend. Nobody watches it on Tuesday.</h2>
-    <div class="three">
-      <div>
-        <span class="n">01</span>
-        <h3>It breaks quietly</h3>
-        <p class="muted">Security certificates and domain names expire on a date nobody wrote down. Visitors see a warning screen, and you find out from a customer.</p>
+  <section id="ready" aria-labelledby="ready-h">
+    <h2 id="ready-h">What's ready, and what isn't.</h2>
+    <p class="lede">Nothing is on sale yet. This list changes as each part is finished.</p>
+    <div class="ready">
+      <div class="glass open">
+        <span class="st now">Open now · free</span>
+        <h3>Use it today</h3>
+        <ul>
+          <li><b>Starter path</b>Answer seven questions and leave with the tools you need, what they cost, and a record of what you decided. <a href="start.html">Start</a></li>
+          <li><b>Free account <em>Beta</em></b>Saves your path so you can open it on another device. No password to remember. <a href="account.html">Sign up or sign in</a></li>
+          <li><b>Security checklist</b>Eight doors to lock this week, and a prompt to give your AI tool. <a href="security.html">Read it</a></li>
+        </ul>
       </div>
-      <div>
-        <span class="n">02</span>
-        <h3>Google can't see it</h3>
-        <p class="muted">One stray setting can tell search engines to skip your whole site. It's easy for an AI tool to add and easy to miss, because the site still looks fine to you.</p>
+      <div class="glass">
+        <span class="st test">In testing</span>
+        <h3>Built, not open yet</h3>
+        <ul>
+          <li><b>Daily site checks</b>Running on our own sites every day. <a href="#checks">What we check</a></li>
+          <li><b>Alerts</b>One message when a problem starts, and one when it's fixed.</li>
+          <li><b>Fix prompts</b>Each alert explains the problem and gives you a prompt for your AI tool. <a href="#fix">See an example</a></li>
+          <li><b>Recovery Kit</b>A map of your accounts, what to fix first, and sheets to print for the day you're locked out.</li>
+        </ul>
       </div>
-      <div>
-        <span class="n">03</span>
-        <h3>Fixes need jargon</h3>
-        <p class="muted">Most monitoring tools are built for engineers. They tell you <em>what</em> broke in their language, not <em>how</em> to fix it in yours.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARK: the three jobs Arkyser does. Status tags must match the sections they link to. -->
-  <section id="ark" aria-labelledby="ark-h">
-    <span class="plac">What Arkyser does</span>
-    <h2 id="ark-h">ARK: Alert. Remedy. Keep.</h2>
-    <p class="lede" style="margin-bottom:28px">Three jobs, in the order you need them. They're also the first three letters of our name, so they're easy to remember.</p>
-    <div class="ark">
-      <a class="glass" href="#checks">
-        <span class="letter" aria-hidden="true">A</span>
-        <h3>Alert</h3>
-        <p>Every day we check your site from the outside, the way a visitor does. When something needs you, you hear about it early, not from a customer.</p>
-        <span class="st now">Checks in testing · alerts coming</span>
-        <span class="more">What we check →</span>
-      </a>
-      <a class="glass" href="#fix">
-        <span class="letter" aria-hidden="true">R</span>
-        <h3>Remedy</h3>
-        <p>Every finding says why it matters in plain English, with a fix prompt you paste into your AI coding tool. You apply it. We never change your site.</p>
-        <span class="st soon">Coming</span>
-        <span class="more">See an example →</span>
-      </a>
-      <a class="glass" href="#vault">
-        <span class="letter" aria-hidden="true">K</span>
-        <h3>Keep</h3>
-        <p>Site Vault keeps a sealed copy of your site from its last healthy day, with a recovery plan, for you or the people you name.</p>
-        <span class="st soon">Planned</span>
-        <span class="more">About Site Vault →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section id="how" aria-labelledby="how-h">
-    <span class="plac">How it works</span>
-    <h2 id="how-h">Three steps. No code to install.</h2>
-    <div class="steps">
-      <div class="glass step">
-        <span class="big">1</span>
-        <h3>Add your site</h3>
-        <p>Give us your address and the pages that matter most. That's it: we check it from the outside, the way a visitor does.</p>
-        <code>url: https://yoursite.com
-key_pages: [/, /pricing]</code>
-      </div>
-      <div class="glass step">
-        <span class="big">2</span>
-        <h3>We check daily</h3>
-        <p>Every day Arkyser visits your key pages and records whether they load, how fast, and whether anything that protects your site or your search listing has changed.</p>
-      </div>
-      <div class="glass step">
-        <span class="big">3</span>
-        <h3>You get one clear alert</h3>
-        <p>When something needs you, one message by email, Slack or Discord: what happened, why it matters, and a fix prompt ready to paste into your AI tool.</p>
+      <div class="glass">
+        <span class="st soon">In development</span>
+        <h3>Still to come</h3>
+        <ul>
+          <li><b>Speed and search checks</b>How fast your pages load, and problems that hurt how you show up in search.</li>
+          <li><b>Exposed key check</b>Secret keys left where visitors can read them.</li>
+          <li><b>Dashboard and weekly summary</b>All your sites in one place.</li>
+          <li><b>Site Vault</b>A sealed copy of your site from its last healthy day. <a href="sample-recovery-plan.html">See a sample recovery plan</a></li>
+          <li><b>Studio</b>For freelancers who look after sites for clients.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- What we check -->
   <section id="checks" aria-labelledby="checks-h">
-    <span class="tick"><b>A</b>Alert · What we check</span>
-    <h2 id="checks-h">Health first. Speed and search next.</h2>
-    <p class="lede" style="margin-bottom:28px">"In testing" means it's built and running on our own sites today. "Coming" means it's planned and not built yet.</p>
+    <span class="planned">In testing</span>
+    <h2 id="checks-h">Eight checks, every day, from the outside.</h2>
+    <p class="lede" style="margin-bottom:28px">We look at your site the way a visitor does. There's nothing to install, and we never ask for passwords or access to your code.</p>
     <div class="checks">
-      <ul class="list" aria-label="Health checks">
-        <li><strong>Is it up?</strong><span>Each key page loads, its status, how long it takes, and how many redirects it bounces through.</span><em class="tag now">In testing</em></li>
-        <li><strong>Security certificate</strong><span>Trusted or not, and how many days until it expires.</span><em class="tag now">In testing</em></li>
-        <li><strong>Domain renewal</strong><span>Days until your domain registration runs out.</span><em class="tag now">In testing</em></li>
-        <li><strong>Security headers</strong><span>Which recommended browser protections your site sends, and which are missing.</span><em class="tag now">In testing</em></li>
-        <li><strong>Hidden from Google</strong><span>Pages or a whole site accidentally told not to appear in search.</span><em class="tag now">In testing</em></li>
-        <li><strong>Sitemap and robots file</strong><span>The files search engines read to find your pages are present and valid.</span><em class="tag now">In testing</em></li>
+      <ul class="list">
+        <li><strong>Is it up?</strong><span>Your key pages load, and how long they take.</span></li>
+        <li><strong>Security certificate</strong><span>It's trusted, and how many days until it expires.</span></li>
+        <li><strong>Domain renewal</strong><span>Days until your web address runs out.</span></li>
+        <li><strong>Domain lock</strong><span>Your address is protected from being moved to another company.</span></li>
       </ul>
-      <ul class="list" aria-label="Coming checks">
-        <li><strong>Speed scores</strong><span>Google's own speed measurements for phones and desktops, tracked over time.</span><em class="tag soon">Coming</em></li>
-        <li><strong>Search performance</strong><span>Clicks and appearances from your Google Search Console, in plain terms.</span><em class="tag soon">Coming</em></li>
-        <li><strong>Technical SEO crawl</strong><span>Broken links, missing titles and descriptions, duplicate pages.</span><em class="tag soon">Coming</em></li>
-        <li><strong>Alerts that know what changed</strong><span>Compares today with yesterday so you hear about real problems, not noise.</span><em class="tag soon">Coming</em></li>
-        <li><strong>Dashboard and weekly digest</strong><span>Every site on one panel, plus a Monday email with your top five fixes.</span><em class="tag soon">Coming</em></li>
-        <li><strong>For freelancers</strong><span>A workspace per client and reports under your own brand.</span><em class="tag soon">Coming</em></li>
+      <ul class="list">
+        <li><strong>Fake email</strong><span>Records are in place that make it harder to fake email in your name.</span></li>
+        <li><strong>Browser protections</strong><span>Which recommended security headers your site sends.</span></li>
+        <li><strong>Hidden from Google</strong><span>Pages accidentally told not to appear in search.</span></li>
+        <li><strong>Sitemap and robots file</strong><span>The files search engines read are there and valid.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- Honest comparison. Facts from each platform's own help pages, checked December 2026.
-       Re-check before publishing: these features change often. -->
-  <section id="builders" aria-labelledby="builders-h">
-    <span class="plac">Straight answer</span>
-    <h2 id="builders-h">What your builder already gives you.</h2>
-    <p class="lede" style="margin-bottom:28px">Some AI builders already include parts of what we do. If yours does, use it. Here's what we found in each one's own help pages, side by side with what Arkyser does, so you can see what you have and what's missing.</p>
-    <div class="compare-wrap">
-      <table class="compare">
-        <thead>
-          <tr><th scope="col">&nbsp;</th><th scope="col">Lovable</th><th scope="col">Bolt</th><th scope="col">Replit</th><th scope="col">v0 + Vercel</th><th scope="col">Cursor or your own hosting</th><th scope="col" class="us">Arkyser</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Undo a bad change</th>
-            <td><span class="yes">Yes.</span> Every change is saved as a version you can restore.</td>
-            <td><span class="yes">Yes.</span> A version is saved after each prompt.</td>
-            <td><span class="yes">Yes.</span> Checkpoints you can roll back to.</td>
-            <td><span class="yes">Yes.</span> v0 versions, plus Vercel's instant rollback of a live deployment.</td>
-            <td>Depends on your host and whether you use Git.</td>
-            <td class="us"><span class="st soon">Planned</span> Your last healthy copy, kept in Site Vault. Arkyser never changes your live site.</td>
-          </tr>
-          <tr>
-            <th scope="row">Database backups</th>
-            <td><span class="yes">Yes</span> on Lovable Cloud: daily, kept about 14 days.</td>
-            <td><span class="yes">Yes</span> on Bolt Cloud, in the database settings.</td>
-            <td><span class="yes">Yes</span> for live apps on paid plans: scheduled backups and point-in-time restore.</td>
-            <td>Depends on the database provider you connect.</td>
-            <td>Depends on your database provider.</td>
-            <td class="us"><span class="st soon">Planned</span> Sealed copies kept longer: daily for 2 weeks, weekly for 3 months, monthly for a year.</td>
-          </tr>
-          <tr>
-            <th scope="row">Undo includes the database?</th>
-            <td>No. Restoring code and restoring data are separate steps.</td>
-            <td>Not stated in Bolt's help pages.</td>
-            <td>Not by default, and never for the live database. Separate steps.</td>
-            <td>No. Rollback covers the deployment, not data.</td>
-            <td>Separate steps.</td>
-            <td class="us"><span class="st soon">Planned</span> Each copy holds code and database from the same healthy day, so they match.</td>
-          </tr>
-          <tr>
-            <th scope="row">Copy of your code outside the platform</th>
-            <td><span class="yes">Yes</span>, with GitHub sync.</td>
-            <td><span class="yes">Yes</span>, with GitHub.</td>
-            <td><span class="yes">Yes</span>, with Git.</td>
-            <td><span class="yes">Yes</span>, with GitHub.</td>
-            <td>If you push to GitHub yourself.</td>
-            <td class="us"><span class="st soon">Planned</span> Held apart from your builder, released only to you or people you name.</td>
-          </tr>
-          <tr>
-            <th scope="row">Built-in health, security or SEO checks</th>
-            <td><span class="yes">Yes.</span> Security scans, plus SEO reviews with Google Search Console.</td>
-            <td>Not found in Bolt's help pages.</td>
-            <td>Not found in Replit's help pages.</td>
-            <td>Vercel has speed and visitor analytics tools, not a full health or SEO check.</td>
-            <td>Not included. You add your own tools.</td>
-            <td class="us"><span class="st now">In testing</span> Daily outside checks on every site: uptime, certificate, domain renewal, security headers, hidden-from-Google. Speed and SEO coming.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="gaps">
-      <div class="glass gap">
-        <span class="who">Gap for everyone</span>
-        <h3>An outside view of all your sites, in one place</h3>
-        <p>Builders check the project you're working in. Arkyser checks every site you run, the way a visitor sees it, including things that live outside the builder, like domain renewal dates.</p>
-      </div>
-      <div class="glass gap">
-        <span class="who">Gap for everyone</span>
-        <h3>Backups that don't live with the builder</h3>
-        <p>Built-in backups sit with the same company that runs your site, and some are kept for only a couple of weeks. If you lose access to the account or a problem goes unnoticed for longer, they may not help. Site Vault (planned) keeps a separate, longer history.</p>
-      </div>
-      <div class="glass gap">
-        <span class="who">Gap for everyone</span>
-        <h3>Someone else can step in</h3>
-        <p>We found no builder that lets a person you trust get a working copy of your site if you can't. That's what Site Vault (planned) is for.</p>
-      </div>
-      <div class="glass gap">
-        <span class="who">Gap for Cursor and self-hosted sites</span>
-        <h3>Everything above</h3>
-        <p>If you built with an editor like Cursor and host it yourself, nothing watches your site unless you set it up. Arkyser is the simplest way to start.</p>
-      </div>
-    </div>
-
-    <p class="sources">Checked against each platform's own help pages in December 2026. Features and plans change, so check yours. Sources:
-      Lovable <a href="https://docs.lovable.dev/features/projects/history">version history</a>, <a href="https://docs.lovable.dev/features/database-backups">database backups</a>, <a href="https://docs.lovable.dev/integrations/git-sync-overview">GitHub sync</a>, <a href="https://docs.lovable.dev/features/security">security</a>, <a href="https://docs.lovable.dev/features/seo">SEO</a>;
-      Bolt <a href="https://support.bolt.new/building/using-bolt/rollback-backup">rollback and backups</a>, <a href="https://support.bolt.new/integrations/git">GitHub</a>;
-      Replit <a href="https://docs.replit.com/references/version-control/checkpoints-and-rollbacks">checkpoints</a>, <a href="https://docs.replit.com/features/data-and-storage/data-recovery">data recovery</a>;
-      Vercel <a href="https://vercel.com/docs/instant-rollback">instant rollback</a>.
-    </p>
-  </section>
-
-  <!-- Finding example -->
   <section id="fix" aria-labelledby="fix-h">
-    <span class="tick"><b>R</b>Remedy · The difference</span>
+    <span class="planned">In testing</span>
     <div class="finding">
       <div>
-        <h2 id="fix-h">Every finding comes with the fix.</h2>
-        <p class="lede">You don't need to know what a certificate or a robots file is. Each finding explains, in a sentence or two, why it matters to your visitors, then gives you a prompt written for your AI coding tool. Copy it, paste it, done.</p>
+        <h2 id="fix-h">Every alert comes with the fix.</h2>
+        <p class="lede">You'll read what happened, why it matters to your visitors, and a prompt to paste into your AI tool. You decide whether to use it. We never change your site.</p>
       </div>
       <div class="glass card" aria-label="Example finding">
         <div class="row">
@@ -489,177 +134,49 @@ key_pages: [/, /pricing]</code>
     </div>
   </section>
 
-  <!-- Vault -->
-  <section id="vault" aria-labelledby="vault-h">
-    <span class="tick"><b>K</b>Keep</span>
-    <span class="planned" style="margin-left:12px">Planned. Not yet available.</span>
-    <div class="vault">
+  <section id="lock" aria-labelledby="lock-h">
+    <div class="glass join">
       <div>
-        <h2 id="vault-h">Site Vault: your last good copy, kept safe.</h2>
-        <p class="lede">If your site is hacked, or you're not around to fix it, someone needs a clean copy to rebuild from. Site Vault keeps one: your site as of the last day it was healthy, sealed so that only you or the people you choose can get it back.</p>
-        <p class="muted" style="margin-top:16px"><strong>What a vault holds:</strong> your site's code, its database, its domain settings, a list of the services it relies on, its secret keys (sealed separately), and plain-English steps to restore it.</p>
-        <p class="muted"><strong>How it gets there:</strong> unlike monitoring, the vault needs you to connect your accounts. The copy is gathered and locked on your side before it reaches us, so we never hold your passwords and can't read what we store. We never change your live site.</p>
-        <a class="btn ghost" href="sample-recovery-plan.html" style="margin-top:12px">See a sample recovery plan</a>
+        <h2 id="lock-h">Lock the doors this week.</h2>
+        <p>Our security checklist and recovery advice are free to read, and you can act on them today without Arkyser.</p>
       </div>
-      <div class="glass rules">
-        <ol>
-          <li><strong>Saved only when healthy</strong>We keep a copy only on days your site passes its checks, with older copies kept too, in case a problem went unnoticed for a while.</li>
-          <li><strong>Sealed, even from us</strong>Each copy is locked with a key split between us and you. We can't open it alone, and neither can anyone who breaks into our systems.</li>
-          <li><strong>You name who can ask</strong>You choose your representatives when you sign up, and we verify their identity then, not in a rush later.</li>
-          <li><strong>Every request is announced</strong>You and your representatives are told about any release request, and any of you can stop it during a waiting period.</li>
-          <li><strong>Two people to release everything</strong>A full release needs two of your representatives to approve, and every step is recorded where you can see it.</li>
-        </ol>
-      </div>
+      <a class="btn" href="security.html">Open the checklist</a>
     </div>
   </section>
 
-  <!-- Plans. Prices are not set: do not add numbers until the owner decides them. -->
-  <section id="plans" aria-labelledby="plans-h">
-    <span class="plac">Plans</span>
-    <h2 id="plans-h">Start by watching. Step up to the vault.</h2>
-    <p class="lede" style="margin-bottom:28px">Monitoring needs only your site's address. The vault needs you to connect your accounts, so it's a separate step you choose to take. Monitor covers Alert and Remedy. The vault adds Keep.</p>
-    <div class="plans">
-      <div class="glass plan">
-        <span class="plac">Plan 1</span>
-        <h3>Monitor</h3>
-        <div class="arkset" role="img" aria-label="Includes Alert and Remedy"><b>A</b><b>R</b><b class="off">K</b></div>
-        <p class="for">For anyone with a live site who wants to know about problems before visitors do.</p>
-        <div class="price">Price set at launch</div>
-        <ul>
-          <li>Daily outside checks on every site you add</li>
-          <li>Uptime, speed of response and redirects on your key pages</li>
-          <li>Security certificate and domain renewal warnings</li>
-          <li>Security headers and "hidden from Google" checks</li>
-          <li class="later">One plain-English alert by email, Slack or Discord</li>
-          <li class="later">A copy-and-paste fix prompt with every finding</li>
-          <li class="later">Speed scores and SEO crawl</li>
-          <li class="later">Dashboard and Monday digest</li>
-        </ul>
-        <p class="needs">Needs: only your site's address. No passwords, no code access.</p>
-        <a class="btn" href="#join">Join early access</a>
-      </div>
-
-      <div class="glass plan step-up">
-        <span class="plac">Plan 2 · the step up</span>
-        <h3>Monitor + Vault</h3>
-        <div class="arkset" role="img" aria-label="Includes Alert, Remedy and Keep"><b>A</b><b>R</b><b>K</b><small>The full ARK</small></div>
-        <p class="for">For sites you can't afford to lose, or that someone else may need to rescue.</p>
-        <div class="price">Price set at launch</div>
-        <ul>
-          <li class="first">Everything in Monitor, plus:</li>
-          <li class="later">A sealed copy of your site from its last healthy day: code, database, domain settings and services list</li>
-          <li class="later">Secret keys sealed separately, locked before they reach us</li>
-          <li class="later">Copies kept daily for 2 weeks, weekly for 3 months, monthly for a year</li>
-          <li class="later">Representatives you name, identity-checked in advance</li>
-          <li class="later">Release only after a waiting period you can stop, with two approvals for a full release</li>
-          <li class="later">Plain-English recovery plan (<a href="sample-recovery-plan.html">see a sample</a>)</li>
-        </ul>
-        <p class="needs">Needs: you connect your code, database and domain accounts.</p>
-        <a class="btn" href="#join">Join early access</a>
-      </div>
-
-      <div class="glass plan">
-        <span class="plac">Plan 3</span>
-        <h3>Studio</h3>
-        <div class="arkset" role="img" aria-label="Includes Alert and Remedy, Keep optional per client"><b>A</b><b>R</b><b class="off">K</b><small>K per client</small></div>
-        <p class="for">For freelancers and agencies who build and look after sites for clients.</p>
-        <div class="price">Price set at launch</div>
-        <ul>
-          <li class="first">Monitor for all your client sites, plus:</li>
-          <li class="later">A separate workspace for each client</li>
-          <li class="later">Reports under your own brand</li>
-          <li class="later">Add the vault for any client who needs it</li>
-        </ul>
-        <p class="needs">Needs: each site's address. Vault per client is optional.</p>
-        <a class="btn" href="#join">Join early access</a>
-      </div>
-    </div>
-    <div class="key" aria-hidden="true">
-      <span><i></i> Built and in testing</span>
-      <span><i class="later"></i> Planned</span>
-    </div>
-  </section>
-
-  <!-- FAQ -->
   <section id="faq" aria-labelledby="faq-h">
-    <span class="plac">Questions</span>
     <h2 id="faq-h">Fair questions.</h2>
     <div class="faq">
       <details>
-        <summary>Do you need my passwords or access to my code?</summary>
-        <p>Not for monitoring. The daily checks look at your site from the outside, the same way a visitor or search engine does. Google search data (coming later) would use Google's own permission screen, which you can revoke at any time.</p>
-        <p>Site Vault is different and optional: to keep a copy of your site, it needs your code, database and settings. You connect those yourself, the copy is made and locked on your side, and we never receive your passwords or anything we can read.</p>
+        <summary>What can I use right now?</summary>
+        <p>The starter path, a free account to save it, and the security checklist. Site checks, alerts and the Recovery Kit are built, but we're still testing them ourselves.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. The starter path works without one and saves to your browser. An account lets you open it on another device. We email you a code to sign in, so there's no password.</p>
+      </details>
+      <details>
+        <summary>What will it cost?</summary>
+        <p>The starter path and account are free. Site checks, alerts and recovery tools will be <a href="plans.html">paid plans</a>. We haven't set prices.</p>
       </details>
       <details>
         <summary>Will Arkyser change anything on my site?</summary>
-        <p>No. Arkyser only reads and reports. You decide whether to apply a fix, and you apply it yourself or with your AI tool.</p>
-      </details>
-      <details>
-        <summary>Does it work with my tool?</summary>
-        <p>If your site is publicly reachable on the web, yes. It doesn't matter whether it was built with Lovable, Bolt, v0, Cursor, Replit, WordPress or by hand.</p>
+        <p>No. It reads and reports. Any fix is yours to make, or to hand to your AI tool.</p>
       </details>
       <details>
         <summary>Will this improve my Google ranking?</summary>
-        <p>We don't promise rankings or traffic. Arkyser catches problems that can hurt how search engines see your site, and tells you how to fix them. What happens after that is up to the search engines.</p>
-      </details>
-      <details>
-        <summary>What does it cost?</summary>
-        <p>There will be three plans: Monitor, Monitor + Vault, and Studio for freelancers. Prices aren't set yet, and early-access members will hear first. You can start with Monitor and add the vault later.</p>
+        <p>We don't promise rankings or traffic. The checks can spot some problems that hide your pages from search.</p>
       </details>
     </div>
   </section>
 
-  <!-- Sign-up -->
-  <section id="join" aria-labelledby="join-h">
-    <!-- TODO before launch: connect this to a real sign-up (with a privacy policy). It goes nowhere today. -->
-    <div class="glass join">
-      <div>
-        <span class="plac">Early access</span>
-        <h2 id="join-h">Be first on the panel.</h2>
-        <p>We're testing Arkyser on our own sites now. Leave your email to hear when early access opens.</p>
-      </div>
-      <a class="btn" href="#join" aria-disabled="true" title="Sign-up isn't open yet">Join early access</a>
-    </div>
-  </section>
 
   <footer>
-    <span>Arkyser (AR-kye-zer) · Alert. Remedy. Keep.</span>
-    <span>No ranking or traffic promises. Just your site, checked every day.</span>
+    <span>Arkyser (AR-kye-zer), by Proctre LLC</span>
+    <span><a href="privacy.html">Privacy and beta terms</a></span>
   </footer>
 </div>
 
-<script>
-  // Day / Night switch
-  (function () {
-    var root = document.documentElement;
-    var btns = document.querySelectorAll(".theme button");
-    function paint() { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.theme)); }); }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        root.dataset.theme = b.dataset.set;
-        try { localStorage.setItem("theme", b.dataset.set); } catch (e) {}
-        paint();
-      });
-    });
-    paint();
-  })();
-
-  // Shadow under the pinned menu once the page is scrolled
-  (function () {
-    var h = document.querySelector("header");
-    var on = function () { h.classList.toggle("scrolled", window.scrollY > 40); };
-    window.addEventListener("scroll", on, { passive: true }); on();
-  })();
-
-  // Copy the example fix prompt
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var text = document.getElementById(btn.dataset.copy).textContent;
-      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy fix prompt"; }, 1800); };
-      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { btn.textContent = "Select and copy"; }); }
-      else { btn.textContent = "Select and copy"; }
-    });
-  });
-</script>
+<script src="arkyser.js"></script>
 </body>
 </html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and recovery checklist | Arkyser</title>
+<meta name="description" content="Eight doors to lock on a site built with AI tools, and what to do first if someone gets in.">
+<meta name="robots" content="noindex">
+<script src="theme.js"></script>
+<link rel="icon" href="logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-512.png">
+<link rel="stylesheet" href="arkyser.css">
+</head>
+<body>
+<div class="draft" role="note">In development. The starter path is open and free. Site checks aren't open yet.</div>
+
+<div class="panel">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+  <header>
+    <a class="mark" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M60 8 96 40V56H116C113 88 98 110 74 110H46C22 110 7 88 4 56H24V40ZM60 50A12 12 0 0 0 53 71.7L48 92H72L67 71.7A12 12 0 0 0 60 50Z"/></svg>Arkyser</a>
+    <nav aria-label="Main">
+      <a href="start.html">Start here</a>
+      <a href="index.html#ready">What's ready</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="plans.html">Plans</a>
+      <a href="index.html#faq">Questions</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Color mode">
+      <button type="button" data-set="light">Day</button>
+      <button type="button" data-set="dark">Night</button>
+    </div>
+  </header>
+
+  <section id="doors" style="padding-top:64px" aria-labelledby="doors-h">
+    <h1 class="page" id="doors-h">Eight doors to lock this week.</h1>
+    <p class="lede" style="margin-bottom:28px">AI tools are good at making things work. Making them safe is easy to miss, because an unlocked site looks exactly like a locked one. You can act on all of this today, with or without Arkyser.</p>
+    <ul class="doors">
+      <li class="glass">
+        <span class="st soon">Arkyser check in development</span>
+        <h3>Secret keys left in your site's code</h3>
+        <p>Anything your site sends to a browser can be read by anyone, including a key an AI tool put in the wrong place.</p>
+        <p class="lock"><b>Lock it</b>Keep secret keys on the server only. If one has ever been public, replace it. Hiding it isn't enough.</p>
+      </li>
+      <li class="glass">
+        <span class="st you">You check this one</span>
+        <h3>A database anyone can read</h3>
+        <p>Without access rules, a stranger may be able to read or change your customers' records directly, without using your site.</p>
+        <p class="lock"><b>Lock it</b>Turn on access rules for every table. Then test signed out, and as a second user, that you can't see someone else's data.</p>
+      </li>
+      <li class="glass">
+        <span class="st you">You check this one</span>
+        <h3>Logins with only a password</h3>
+        <p>Your email, code, hosting, database and domain accounts can each take the whole business down.</p>
+        <p class="lock"><b>Lock it</b>Turn on two-step sign-in for all five, starting with email, because it can reset the others.</p>
+      </li>
+      <li class="glass">
+        <span class="st now">Arkyser checks this · in testing</span>
+        <h3>A domain that can be moved</h3>
+        <p>With the domain lock off, there's one less barrier to someone transferring your address to another company.</p>
+        <p class="lock"><b>Lock it</b>At the company where you bought the domain, turn on the domain lock and automatic renewal.</p>
+      </li>
+      <li class="glass">
+        <span class="st now">Arkyser checks this · in testing</span>
+        <h3>Email faked in your name</h3>
+        <p>Without two public records, SPF and DMARC, it's easier for scammers to send your customers email that looks like it's from you.</p>
+        <p class="lock"><b>Lock it</b>Publish one SPF record listing who sends your email, and one DMARC record that tells mail services to quarantine fakes.</p>
+      </li>
+      <li class="glass">
+        <span class="st now">Arkyser checks this · in testing</span>
+        <h3>Missing browser protections</h3>
+        <p>Security headers tell browsers to refuse common tricks, such as loading your page inside a fake one.</p>
+        <p class="lock"><b>Lock it</b>Ask your AI tool to add the missing headers, then click through your site to check nothing broke.</p>
+      </li>
+      <li class="glass">
+        <span class="st now">Arkyser checks this · in testing</span>
+        <h3>A certificate about to expire</h3>
+        <p>When it lapses, visitors see a full-page warning and their connection to you can't be trusted.</p>
+        <p class="lock"><b>Lock it</b>Turn on automatic renewal where your site is hosted.</p>
+      </li>
+      <li class="glass">
+        <span class="st you">You check this one</span>
+        <h3>Old access nobody removed</h3>
+        <p>Past helpers, trial tools and forgotten access tokens can keep working long after you stop using them.</p>
+        <p class="lock"><b>Lock it</b>Every few months, remove people, apps and tokens you don't recognize or no longer need.</p>
+      </li>
+    </ul>
+    <div class="glass ask">
+      <span class="plac">Start here</span>
+      <h3 style="margin-top:8px">Ask your AI tool to check the doors inside your code</h3>
+      <p>Paste this into the tool you built with. It asks for a report first, so nothing changes until you agree.</p>
+      <div class="prompt" id="doors-prompt">Review this project for security problems. Do not change anything yet. Check: 1) secret keys or tokens in code that reaches the browser, or saved in the project's history; 2) database tables that a signed-out visitor, or a different signed-in user, could read or change; 3) pages or actions that should need a sign-in but don't; 4) missing security headers. Never print a full secret, only its name and where it is. List what you found in plain English, most serious first, with the fix for each one, what could break, and how I can confirm it worked. If you could not check something, say so.</div>
+      <button class="copy" type="button" data-copy="doors-prompt">Copy security prompt</button>
+    </div>
+  </section>
+
+  <section id="recovery" aria-labelledby="recovery-h">
+    <span class="plac">Recovery plan</span>
+    <div class="recovery">
+      <div>
+        <h2 id="recovery-h">If someone gets in, what do you do first?</h2>
+        <p class="lede">The worst time to work that out is while it's happening. A recovery plan is a short list, written on a calm day, that you or someone you trust can follow.</p>
+        <ul class="todo-now" aria-label="Do these now">
+          <li><strong>Keep a copy somewhere else</strong>Save your code and a database export somewhere your website builder doesn't control. Try opening them once.</li>
+          <li><strong>Print your way back in</strong>Save backup codes for your email, code and domain accounts on paper, so a lost phone doesn't lock you out.</li>
+          <li><strong>Name a second person</strong>Choose someone who'd act, and tell them where the plan is.</li>
+        </ul>
+      </div>
+      <div class="glass plan-steps">
+        <span class="plac">The plan, in order</span>
+        <ol>
+          <li><strong>Put up a "back soon" page</strong>Visitors shouldn't land on a broken or hacked site while you work.</li>
+          <li><strong>Change the locks</strong>New passwords and keys for every account, and remove anyone you don't recognize.</li>
+          <li><strong>Restore the database</strong>From a copy made before the trouble started, into a fresh project.</li>
+          <li><strong>Put back clean code</strong>From your own saved copy, not whatever is live now.</li>
+          <li><strong>Add the new secret keys</strong>Never the old ones.</li>
+          <li><strong>Reopen the site</strong>Point your domain at the restored copy, then test it like a customer would.</li>
+        </ol>
+        <a class="btn" href="sample-recovery-plan.html">See a full sample plan</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:24px">Our Recovery Kit, in testing now, helps you build this plan for your own accounts. Site Vault, still in development, will keep the clean copy. Don't wait for either one to make your first copy.</p>
+  </section>
+
+
+  <footer>
+    <span>Arkyser (AR-kye-zer), by Proctre LLC</span>
+    <span><a href="privacy.html">Privacy and beta terms</a></span>
+  </footer>
+</div>
+
+<script src="arkyser.js"></script>
+</body>
+</html>

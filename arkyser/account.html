@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://*.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Your free account | Arkyser</title>
+<meta name="description" content="Sign up for a free Arkyser account, or sign in, with a code sent to your email.">
+<meta name="robots" content="noindex">
+<script src="theme.js"></script>
+<link rel="icon" href="logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-512.png">
+<link rel="stylesheet" href="arkyser.css">
+</head>
+<body>
+<div class="draft" role="note">In development. The starter path is open and free. Site checks aren't open yet.</div>
+
+<div class="panel">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+  <header>
+    <a class="mark" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M60 8 96 40V56H116C113 88 98 110 74 110H46C22 110 7 88 4 56H24V40ZM60 50A12 12 0 0 0 53 71.7L48 92H72L67 71.7A12 12 0 0 0 60 50Z"/></svg>Arkyser</a>
+    <nav aria-label="Main">
+      <a href="start.html">Start here</a>
+      <a href="index.html#ready">What's ready</a>
+      <a href="security.html">Security</a>
+      <a href="plans.html">Plans</a>
+      <a href="index.html#faq">Questions</a>
+      <a href="account.html" aria-current="page">Account</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Color mode">
+      <button type="button" data-set="light">Day</button>
+      <button type="button" data-set="dark">Night</button>
+    </div>
+  </header>
+
+  <section class="account" aria-labelledby="account-h">
+    <div>
+      <span class="plac">Free account · beta</span>
+      <h1 class="page" id="account-h">Take your path with you.</h1>
+      <p class="lede">A free account saves your setup, decisions and progress, so you can open them on another device.</p>
+      <p class="muted">It doesn't include site checks, alerts or recovery tools. Those will be <a href="plans.html">paid plans</a>.</p>
+    </div>
+    <div class="glass desk">
+      <p class="say-box" id="say" role="status" hidden></p>
+
+      <div id="s-closed">
+        <h2>Sign-up isn't open yet.</h2>
+        <p>The starter path works without an account, and saves to this browser.</p>
+        <a class="btn" href="start.html">Open the starter path</a>
+      </div>
+
+      <form id="f-email" action="#" novalidate>
+        <div id="s-email" hidden>
+          <h2>Sign up or sign in</h2>
+          <p>Enter your email and we'll send you a code. There's no password.</p>
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" maxlength="254" required>
+          <button class="btn" id="send" type="submit">Email me a code</button>
+          <p class="small">By continuing, you confirm you're 18 or older and agree to the <a href="privacy.html">privacy notice and beta terms</a>.</p>
+        </div>
+      </form>
+
+      <form id="f-code" action="#" novalidate>
+        <div id="s-code" hidden>
+          <h2>Enter your code</h2>
+          <p>We sent it to <b id="sent-to"></b>. Check your junk folder if it isn't there in a minute.</p>
+          <label for="code">Code from the email</label>
+          <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+          <button class="btn" id="check" type="submit">Sign in</button>
+          <p class="small"><button type="button" class="link" id="again">Send a new code</button> <button type="button" class="link" id="other">Use a different email</button></p>
+        </div>
+      </form>
+
+      <div id="s-in" hidden>
+        <h2 id="in-h" tabindex="-1">You're signed in.</h2>
+        <p>As <b id="who"></b>. Your path saves to your account as you work on it.</p>
+        <a class="btn" href="start.html">Open my path</a>
+        <label class="tickbox"><input type="checkbox" id="updates" disabled><span>Email me news about Arkyser's paid plans</span></label>
+        <p class="small"><button type="button" class="link" id="out">Sign out</button> <button type="button" class="link" id="delete">Delete my account</button></p>
+        <div class="sure" id="sure" role="group" aria-label="Delete your account?" hidden>
+          <p>Delete your account and saved path? This can't be undone.</p>
+          <button type="button" class="btn" id="sure-yes">Yes, delete it</button> <button type="button" class="link" id="sure-no">Cancel</button>
+        </div>
+      </div>
+      <noscript><p>Signing in needs JavaScript.</p></noscript>
+    </div>
+  </section>
+
+
+  <footer>
+    <span>Arkyser (AR-kye-zer), by Proctre LLC</span>
+    <span><a href="privacy.html">Privacy and beta terms</a></span>
+  </footer>
+</div>
+
+<script src="arkyser.js"></script>
+<script src="account-config.js"></script>
+<script src="account-api.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

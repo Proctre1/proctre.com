@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here: a free path for vibe coders | Arkyser</title>
+<meta name="description" content="A free, plain-English path for building a business with AI tools: what to learn, what it costs, what can go wrong, how to plan, who to use, how to find customers and where founders get help.">
+<meta name="robots" content="noindex">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="icon" href="logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-512.png">
+<link rel="stylesheet" href="arkyser.css">
+<link rel="stylesheet" href="start.css">
+</head>
+<body>
+<div class="draft" role="note">In development. The starter path is open and free. Site checks aren't open yet.</div>
+
+<div class="panel">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+  <header>
+    <a class="mark" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M60 8 96 40V56H116C113 88 98 110 74 110H46C22 110 7 88 4 56H24V40ZM60 50A12 12 0 0 0 53 71.7L48 92H72L67 71.7A12 12 0 0 0 60 50Z"/></svg>Arkyser</a>
+    <nav aria-label="Main">
+      <a href="start.html" aria-current="page">Start here</a>
+      <a href="index.html#ready">What's ready</a>
+      <a href="security.html">Security</a>
+      <a href="plans.html">Plans</a>
+      <a href="index.html#faq">Questions</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Colour mode">
+      <button type="button" data-set="light">Day</button>
+      <button type="button" data-set="dark">Night</button>
+    </div>
+  </header>
+
+
+  <div class="intro">
+    <div>
+      <span class="plac">Free starter path</span>
+      <h1 class="page" id="top-h">Build your ark.</h1>
+      <p class="lede" id="intro">Answer seven questions and leave with the tools you need, what they cost, and a record of what you decided. No coding background or sign-up needed.</p>
+    </div>
+  </div>
+
+  <div class="sync" id="sync" role="status" hidden></div>
+
+  <div class="views" role="tablist" aria-label="Starter path" id="views" hidden>
+    <button type="button" role="tab" id="t-questions" data-go="questions" aria-controls="v-questions"><span>1. </span>Questions<small>About two minutes</small></button>
+    <button type="button" role="tab" id="t-setup" data-go="setup" aria-controls="v-setup"><span>2. </span>My setup<small>Your tools and decisions</small></button>
+    <button type="button" role="tab" id="t-path" data-go="path" aria-controls="v-path"><span>3. </span>The path<small>Seven stops, one at a time</small></button>
+  </div>
+  <noscript><p class="lede" style="margin-top:28px">The questions need JavaScript. Everything on the path is below without it.</p></noscript>
+
+  <div class="view" id="v-questions" role="tabpanel" aria-labelledby="t-questions" hidden>
+    <div class="bench">
+      <div class="glass arkbox"><svg viewBox="0 0 480 440" role="img" aria-label="Your setup drawn as an ark. The same information is in the list."><defs><clipPath id="hull"><path d="M240 16 384 144V208H464C452 336 392 424 296 424H184C88 424 28 336 16 208H96V144Z"/></clipPath></defs><g clip-path="url(#hull)"><g class="part" data-part="address"><rect x="96" y="16" width="288" height="122"/><text class="l" x="240" y="94">Address</text><text class="n" x="240" y="118">?</text></g><g class="part" data-part="builder"><rect x="96" y="144" width="288" height="58"/><text class="l" x="240" y="166">Building tool</text><text class="n" x="240" y="190">?</text></g><g class="part" data-part="hosting"><rect x="16" y="208" width="221" height="66"/><text class="l" x="132" y="234">Hosting</text><text class="n" x="132" y="259">?</text></g><g class="part" data-part="payments"><rect x="243" y="208" width="221" height="66"/><text class="l" x="348" y="234">Payments</text><text class="n" x="348" y="259">?</text></g><g class="part" data-part="data"><rect x="16" y="280" width="221" height="62"/><text class="l" x="140" y="304">Data and logins</text><text class="n" x="140" y="328">?</text></g><g class="part" data-part="email"><rect x="243" y="280" width="221" height="62"/><text class="l" x="340" y="304">App email</text><text class="n" x="340" y="328">?</text></g><g class="part" data-part="code"><rect x="16" y="348" width="221" height="40"/><text class="n s" x="158" y="375">Versions</text></g><g class="part" data-part="visitors"><rect x="243" y="348" width="221" height="40"/><text class="n s" x="322" y="375">Visitors</text></g><g class="part" data-part="backup"><rect x="16" y="394" width="448" height="30"/><text class="n s" x="240" y="416">Backup</text></g></g></svg><p class="arkkey"><span><i></i>Suggested</span><span><i class="s"></i>Decided</span><span><i class="x"></i>Not needed yet</span></p></div>
+      <div class="glass quiz" id="quiz"></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-setup" role="tabpanel" aria-labelledby="t-setup" hidden>
+    <div class="glass empty" id="setup-empty"><h2>Your setup starts with seven questions.</h2><p>It takes about two minutes, and "not sure" is a fine answer.</p><div class="actions" style="justify-content:center"><button type="button" class="btn" data-go="questions">Answer the questions</button></div></div>
+    <div id="setup-full" hidden>
+      <div class="setup-top" id="setup-top"><span>Based on your seven answers.</span><button type="button" class="quiet" data-go="questions">Change an answer</button><button type="button" class="quiet" id="restart">Restart the questions</button></div>
+      <div class="dials" aria-live="polite">
+        <div class="glass dial"><span class="plac">While you learn</span><b id="d-learn"></b><span id="d-learn-n"></span></div>
+        <div class="glass dial"><span class="plac" id="d-live-l">Once it's live</span><b id="d-live"></b><span id="d-live-n"></span></div>
+        <div class="glass dial"><span class="plac">Decided</span><b id="d-done"></b><span id="d-done-n"></span></div>
+      </div>
+      <div id="flags"></div>
+      <div class="glass note" id="shop-note" hidden><p><b>Why so few parts?</b> Shopify already includes hosting, checkout and customer records, so you don't need separate tools like GitHub, Vercel or Supabase.</p><button type="button" class="btn" id="build-own">Build my own instead</button></div>
+      <div class="bench setup">
+        <div class="glass arkbox"><svg viewBox="0 0 480 440" role="img" aria-label="Your setup drawn as an ark. The same information is in the list."><defs><clipPath id="hull2"><path d="M240 16 384 144V208H464C452 336 392 424 296 424H184C88 424 28 336 16 208H96V144Z"/></clipPath></defs><g clip-path="url(#hull2)"><g class="part" data-part="address"><rect x="96" y="16" width="288" height="122"/><text class="l" x="240" y="94">Address</text><text class="n" x="240" y="118">?</text></g><g class="part" data-part="builder"><rect x="96" y="144" width="288" height="58"/><text class="l" x="240" y="166">Building tool</text><text class="n" x="240" y="190">?</text></g><g class="part" data-part="hosting"><rect x="16" y="208" width="221" height="66"/><text class="l" x="132" y="234">Hosting</text><text class="n" x="132" y="259">?</text></g><g class="part" data-part="payments"><rect x="243" y="208" width="221" height="66"/><text class="l" x="348" y="234">Payments</text><text class="n" x="348" y="259">?</text></g><g class="part" data-part="data"><rect x="16" y="280" width="221" height="62"/><text class="l" x="140" y="304">Data and logins</text><text class="n" x="140" y="328">?</text></g><g class="part" data-part="email"><rect x="243" y="280" width="221" height="62"/><text class="l" x="340" y="304">App email</text><text class="n" x="340" y="328">?</text></g><g class="part" data-part="code"><rect x="16" y="348" width="221" height="40"/><text class="n s" x="158" y="375">Versions</text></g><g class="part" data-part="visitors"><rect x="243" y="348" width="221" height="40"/><text class="n s" x="322" y="375">Visitors</text></g><g class="part" data-part="backup"><rect x="16" y="394" width="448" height="30"/><text class="n s" x="240" y="416">Backup</text></g></g></svg><p class="arkkey"><span><i></i>Suggested</span><span><i class="s"></i>Decided</span><span><i class="x"></i>Not needed yet</span></p></div>
+        <div class="glass rowsbox"><div id="rows"></div><div class="skip" id="skip"></div></div>
+      </div>
+      <div class="glass own">
+        <h3>Other decisions</h3>
+        <p>Anything else you want to settle, such as your name, price or first customer.</p>
+        <form id="own-form" autocomplete="off" novalidate><label class="fld">What needs deciding?<input type="text" id="own-text" maxlength="160" placeholder="Charge monthly or once?"></label><button type="submit" class="btn">Add</button></form>
+        <p class="err" id="own-err" role="alert" hidden></p>
+        <ul id="own-list"></ul>
+        <details id="log-box"><summary>History of changes</summary><ul id="log"></ul></details>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="copy-plan">Copy my plan</button>
+        <button type="button" class="btn ghost" id="save-plan">Download it</button>
+        <button type="button" class="btn ghost" data-go="path">Start the path</button>
+        <span class="muted" id="plan-said" role="status"></span>
+      </div>
+      <p class="sources">Suggestions to start from, not the only good choices. Nobody paid to be listed. US dollars before tax, read on each company's own pages on <span id="checked"></span>. This is general information, not legal, tax or financial advice.</p>
+    </div>
+  </div>
+
+  <div class="view" id="v-path" role="tabpanel" aria-labelledby="t-path">
+    <div class="glass path" role="tablist" aria-label="Stops" id="stops" hidden>
+      <button type="button" role="tab" class="cell" data-stop="learn" data-lamp="learn" aria-controls="learn"><small>1</small><b>Learn</b><i></i></button>
+      <button type="button" role="tab" class="cell" data-stop="costs" data-lamp="costs" aria-controls="costs"><small>2</small><b>Costs</b><i></i></button>
+      <button type="button" role="tab" class="cell" data-stop="risks" data-lamp="risks" aria-controls="risks"><small>3</small><b>Risks</b><i></i></button>
+      <button type="button" role="tab" class="cell" data-stop="plan" data-lamp="plan" aria-controls="plan"><small>4</small><b>Plan</b><i></i></button>
+      <button type="button" role="tab" class="cell" data-stop="services" data-lamp="services" aria-controls="services"><small>5</small><b>Services</b><i></i></button>
+      <button type="button" role="tab" class="cell" data-stop="market" data-lamp="market" aria-controls="market"><small>6</small><b>Market</b><i></i></button>
+      <button type="button" role="tab" class="cell" data-stop="founder" data-lamp="founder" aria-controls="founder"><small>7</small><b>Founder</b><i></i></button>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <div class="seg" role="group" aria-label="How much to show"><button type="button" data-depth="core">Essentials</button><button type="button" data-depth="all">Everything</button></div>
+      <label><input type="checkbox" id="fit"><span id="fit-label">Only what fits my setup</span></label>
+      <span id="count" role="status"></span>
+    </div>
+
+    <section class="stop" id="learn" aria-labelledby="learn-h">
+      <span class="plac">Stop 1 of 7 · Learn</span>
+      <h2 id="learn-h" tabindex="-1">Pick one tool and finish something small.</h2>
+      <p class="lede">The tools overlap a lot. Switching between them costs you more than picking the second-best one.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="learn" id="learn-1"><span>I picked one tool and did its beginner lesson.</span></label></li>
+        <li><label><input type="checkbox" name="learn" id="learn-2"><span>I built a one-page practice project that I don't mind throwing away.</span></label></li>
+        <li><label><input type="checkbox" name="learn" id="learn-3"><span>I can save a version of my project and go back to it.</span></label></li>
+    </ul>
+      <h3 class="sub">What helps</h3>
+      <div class="cols">
+        <div class="glass box" data-for="browser"><h3>Builders in your browser</h3><p><b>Lovable, Bolt, v0, Replit.</b> You describe an app and watch it appear.</p><p><b>Choose one if</b> you want something on screen today and have never opened a code editor.</p><p><b>Watch for</b> credits that run out while the tool is fixing its own mistakes.</p></div>
+        <div class="glass box" data-for="shop"><h3>Ready-made shops</h3><p><b>Shopify.</b> You add products and choose a design. Checkout, stock and receipts are built in.</p><p><b>Choose one if</b> you mainly want to sell products, not invent new software.</p><p><b>Watch for</b> add-on apps. Each one can bring its own monthly fee.</p></div>
+        <div class="glass box" data-for="computer"><h3>Assistants that work on your files</h3><p><b>Claude Code, Grok Build</b> (called Cursor until recently). They work on a project folder that you keep.</p><p><b>Choose one if</b> you expect to run this for years, or have outgrown a browser builder.</p><p><b>Watch for</b> a slower first day. You'll also choose your own hosting and database.</p></div>
+      </div>
+      <h3 class="sub">Free lessons from the people who make them</h3>
+      <ul class="links">
+        <li data-for="lovable"><a href="https://docs.lovable.dev/introduction/getting-started" rel="noopener noreferrer" target="_blank">Lovable: getting started</a>About ten minutes.</li>
+        <li data-for="bolt"><a href="https://support.bolt.new/building/quickstart" rel="noopener noreferrer" target="_blank">Bolt: quickstart</a>Build your first project from a prompt.</li>
+        <li data-for="v0"><a href="https://v0.app/docs/quickstart" rel="noopener noreferrer" target="_blank">v0: quickstart</a>Build your first page or app.</li>
+        <li data-for="replit"><a href="https://docs.replit.com/build/your-first-app" rel="noopener noreferrer" target="_blank">Replit: your first app</a>From idea to a working app.</li>
+        <li data-for="claude"><a href="https://code.claude.com/docs/en/terminal-guide" rel="noopener noreferrer" target="_blank">Claude Code: guide for first-timers</a>Start here if you&#x27;ve never used a terminal.</li>
+        <li data-for="grok"><a href="https://docs.grok.com/build/agents-window/learn" rel="noopener noreferrer" target="_blank">Grok Build: learn</a>Lessons from the makers of the former Cursor.</li>
+        <li data-for="shop"><a href="https://www.shopify.com/" rel="noopener noreferrer" target="_blank">Shopify: home page</a>See how it works before you sign up.</li>
+        <li data-for="code"><a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" rel="noopener noreferrer" target="_blank">GitHub: Hello World</a>Learn to save versions. No coding needed.</li>
+        <li data-more><a href="https://owasp.org/Top10/2025/" rel="noopener noreferrer" target="_blank">OWASP Top 10</a>The best-known list of website security risks. More technical, worth a skim.</li>
+      </ul>
+      <div class="next"><span></span><button type="button" class="btn" data-stop="costs">Next: Costs</button></div>
+    </section>
+
+    <section class="stop" id="costs" aria-labelledby="costs-h">
+      <span class="plac">Stop 2 of 7 · Costs</span>
+      <h2 id="costs-h" tabindex="-1">Know the bill before you build.</h2>
+      <p class="lede">You can learn for free. Running a real business on free plans is where people get caught out.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="costs" id="costs-1"><span>I wrote down a monthly limit I'm comfortable with.</span></label></li>
+        <li><label><input type="checkbox" name="costs" id="costs-2"><span>I set a spending limit, or at least a spending alert, on every service that charges by use.</span></label></li>
+        <li><label><input type="checkbox" name="costs" id="costs-3"><span>I checked that my free plans allow business use.</span></label></li>
+    </ul>
+      <h3 class="sub">What helps</h3>
+      <div class="table" tabindex="0" role="region" aria-label="AI building tool prices"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Free plan</th><th scope="col">First paid plan, per month</th></tr></thead>
+      <tbody>
+        <tr data-for="lovable"><th scope="row"><a href="https://lovable.dev/pricing" rel="noopener noreferrer" target="_blank">Lovable</a></th><td>5 build credits a day, up to 30 a month</td><td>$25</td></tr>
+        <tr data-for="bolt"><th scope="row"><a href="https://bolt.new/pricing" rel="noopener noreferrer" target="_blank">Bolt</a></th><td>300,000 tokens a day, up to 1 million a month</td><td>$25</td></tr>
+        <tr data-for="v0"><th scope="row"><a href="https://v0.app/pricing" rel="noopener noreferrer" target="_blank">v0</a></th><td>7 messages a day</td><td>$30 per person</td></tr>
+        <tr data-for="replit"><th scope="row"><a href="https://replit.com/pricing" rel="noopener noreferrer" target="_blank">Replit</a></th><td>None for new users. A 3-day trial needs a payment method</td><td>$20</td></tr>
+        <tr data-for="shop"><th scope="row"><a href="https://www.shopify.com/pricing" rel="noopener noreferrer" target="_blank">Shopify</a></th><td>See its page</td><td>See its page</td></tr>
+        <tr data-for="claude"><th scope="row"><a href="https://claude.com/pricing" rel="noopener noreferrer" target="_blank">Claude Code</a></th><td>Not included in Claude's free plan</td><td>$20 (Claude Pro)</td></tr>
+        <tr data-for="grok"><th scope="row"><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing.md" rel="noopener noreferrer" target="_blank">Grok Build</a></th><td>Yes, with a limit it doesn't state</td><td>$8. Models from other companies start at $30</td></tr>
+      </tbody></table></div>
+      <p class="sources">US dollars before tax, billed monthly. Read on each company's own pages on 18 December 2026. Prices change often, so follow the link before you decide.</p>
+      <h3 class="sub">Where the bill surprises people</h3>
+      <div class="cols">
+        <div class="glass box" data-for="business hosting"><h3>A free plan that bans business use</h3><p>Vercel's free plan is for personal, non-commercial projects only. Netlify's free plan allows business use, but your sites can pause when the month's credits run out.</p></div>
+        <div class="glass box" data-for="hosting" data-more><h3>An alert that isn't a limit</h3><p>Firebase budget alerts don't stop spending. Vercel's paid plan also only warns you, until you turn on the setting that pauses your project.</p></div>
+        <div class="glass box" data-for="data"><h3>A free database with no backups</h3><p>Supabase's free plan has no automatic backups and pauses after a week without activity. Its paid plan starts at $25 and keeps daily backups for seven days, but not of files people upload.</p></div>
+        <div class="glass box" data-for="payments" data-more><h3>Fees you don't get back</h3><p>Stripe charges 2.9% plus 30 cents on a standard US online card payment, and keeps its fee if you refund the customer.</p></div>
+      </div>
+      <div class="next"><button type="button" class="btn ghost" data-stop="learn">Back</button><button type="button" class="btn" data-stop="risks">Next: Risks</button></div>
+    </section>
+
+    <section class="stop" id="risks" aria-labelledby="risks-h">
+      <span class="plac">Stop 3 of 7 · Risks</span>
+      <h2 id="risks-h" tabindex="-1">What can go wrong, and how to stop it.</h2>
+      <p class="lede">Most early disasters aren't clever hacks. They're an open door or a missing copy.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="risks" id="risks-1"><span>Two-step sign-in is on for email, code, hosting, database and domain.</span></label></li>
+        <li><label><input type="checkbox" name="risks" id="risks-2"><span>I tested as a second user and couldn't see anyone else's data.</span></label></li>
+        <li><label><input type="checkbox" name="risks" id="risks-3"><span>I have a backup outside my main account, and I've tried restoring it.</span></label></li>
+    </ul>
+      <h3 class="sub">What helps</h3>
+      <div class="cols">
+        <div class="glass box" data-for="data"><h3>Strangers reading your customers' data</h3><p>A database can look fine and still be open to anyone. Turn on access rules for every table, then test as a second user that you can't see the first user's records.</p></div>
+        <div class="glass box"><h3>A secret key in public</h3><p>Anything sent to a browser can be read. Keep secret keys on the server, never paste them into a chat, and replace any key that has been exposed.</p></div>
+        <div class="glass box"><h3>The AI deletes or breaks something</h3><p>Save a version before every change. Keep a test copy apart from the live one, and don't give an AI tool the power to delete live data.</p></div>
+        <div class="glass box"><h3>Someone picks up your computer</h3><p>Lock the screen whenever you step away, and lock the room or put the computer away each night. Turn on disk encryption so a thief can't read it, and keep its recovery key on paper somewhere else.</p></div>
+        <div class="glass box"><h3>Weak Wi-Fi</h3><p>Change your router's admin password, use WPA3 or WPA2 security with a long Wi-Fi password, and install its updates. Put guests and smart devices on a separate network. When you're out, your phone's hotspot is safer than public Wi-Fi.</p></div>
+        <div class="glass box" data-more><h3>One lost login takes everything</h3><p>Turn on two-step sign-in, starting with email. Own every account yourself, and write down how someone you trust could get back in.</p></div>
+        <div class="glass box" data-for="data business" data-more><h3>Promises the law cares about</h3><p>If you collect personal details or send marketing email, rules apply from your first customer. Health, money and children's data carry extra ones, so get professional advice before you build.</p></div>
+        <div class="glass box" data-for="business" data-more><h3>Building for months, then silence</h3><p>The most common loss is time. Talk to people who have the problem before you build, and ask for payment early.</p></div>
+      </div>
+      <div class="ctas" data-more><a class="btn" href="security.html">See the eight doors to lock</a><a class="btn ghost" href="security.html#recovery">Make a recovery plan</a></div>
+      <div class="next"><button type="button" class="btn ghost" data-stop="costs">Back</button><button type="button" class="btn" data-stop="plan">Next: Plan</button></div>
+    </section>
+
+    <section class="stop" id="plan" aria-labelledby="plan-h">
+      <span class="plac">Stop 4 of 7 · Plan</span>
+      <h2 id="plan-h" tabindex="-1">Plan a little. Build a little. Check it.</h2>
+      <p class="lede">Long prompts that ask for everything at once are how projects get tangled. Go round this loop for each small piece instead.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="plan" id="plan-1"><span>Five people with the problem told me how they handle it today.</span></label></li>
+        <li><label><input type="checkbox" name="plan" id="plan-2"><span>Version 1 does one thing, and I wrote down what can wait.</span></label></li>
+        <li><label><input type="checkbox" name="plan" id="plan-3"><span>I've been round the loop once, from plan to saved version.</span></label></li>
+    </ul>
+      <h3 class="sub">How to do it</h3>
+      <ol class="loop">
+      <li class="glass"><strong>Plan</strong>Ask the tool to explain its plan before it changes anything.</li>
+      <li class="glass"><strong>Build one thing</strong>One screen or one button. Small enough to check in ten minutes.</li>
+      <li class="glass"><strong>Try to break it</strong>Use a phone. Leave boxes empty. Sign in as someone else.</li>
+      <li class="glass"><strong>Save it</strong>Save a working version with a note saying what changed.</li>
+      <li class="glass"><strong>Decide</strong>Keep it, fix it or go back. After two failed fixes, go back and ask a different way.</li>
+    </ol>
+      <h3 class="sub">Write your first planning prompt</h3>
+      <p class="muted" style="max-width:62ch">Fill in what you know. Your setup and decisions are added for you. Then paste the prompt into your building tool.</p>
+      <form class="glass builder" id="planner" autocomplete="off">
+        <div>
+          <label>What are you building?<input type="text" name="what" maxlength="200" placeholder="A booking page for dog groomers"></label>
+          <label>Who is it for?<input type="text" name="who" maxlength="200" placeholder="Groomers who work alone"></label>
+          <label>What one thing must version 1 do?<input type="text" name="must" maxlength="200" placeholder="Let a customer book a time"></label>
+          <label>What can wait?<input type="text" name="not" maxlength="200" placeholder="Reminders, reviews, an app"></label>
+          <p class="private" id="private">What you type stays in this browser. Don't include passwords, keys or customer details.</p>
+        </div>
+        <div>
+          <div class="prompt" id="plan-prompt"></div>
+          <button class="copy" type="button" data-copy="plan-prompt">Copy prompt</button>
+        </div>
+      </form>
+      <div class="next"><button type="button" class="btn ghost" data-stop="risks">Back</button><button type="button" class="btn" data-stop="services">Next: Services</button></div>
+    </section>
+
+    <section class="stop" id="services" aria-labelledby="services-h">
+      <span class="plac">Stop 5 of 7 · Services</span>
+      <h2 id="services-h" tabindex="-1">Who does what behind the scenes.</h2>
+      <p class="lede">You won't need all of these on day one. These are well-known places to start, not the only good ones. Nobody paid to be listed.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="services" id="services-1"><span>Every account is in my name, with my email. None belongs to a freelancer or a friend.</span></label></li>
+        <li><label><input type="checkbox" name="services" id="services-2"><span>My code is saved in a private place I control.</span></label></li>
+        <li><label><input type="checkbox" name="services" id="services-3"><span>My domain is locked and renews automatically.</span></label></li>
+    </ul>
+      <h3 class="sub">What helps</h3>
+      <div class="glass box" id="svc-pointer"><h3>Your setup already picks these</h3><p>Answer seven questions and you get one suggestion for each job, with the cost and the reason. You can swap any of them.</p><div class="actions"><button type="button" class="btn" data-go="setup">Open my setup</button></div></div>
+      <div data-more style="margin-top:24px"><div class="table" tabindex="0" role="region" aria-label="Service providers"><table>
+      <thead><tr><th scope="col">Job</th><th scope="col">Where to start</th><th scope="col">Free plan</th><th scope="col">First paid step, per month</th></tr></thead>
+      <tbody>
+        <tr data-for="hosting"><th scope="row">Hosting<br>puts your site online</th><td><a href="https://www.netlify.com/pricing/" rel="noopener noreferrer" target="_blank">Netlify</a></td><td>Yes, business use allowed</td><td>$9</td></tr>
+        <tr data-for="hosting"><th scope="row">Hosting</th><td><a href="https://vercel.com/pricing" rel="noopener noreferrer" target="_blank">Vercel</a></td><td>Personal projects only</td><td>$20</td></tr>
+        <tr data-for="hosting"><th scope="row">Hosting</th><td><a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="noopener noreferrer" target="_blank">Cloudflare</a></td><td>Yes, 100,000 requests a day</td><td>From $5</td></tr>
+        <tr data-for="data"><th scope="row">Backend<br>data, logins and files</th><td><a href="https://supabase.com/pricing" rel="noopener noreferrer" target="_blank">Supabase</a></td><td>Yes, no automatic backups</td><td>From $25</td></tr>
+        <tr data-for="data"><th scope="row">Backend</th><td><a href="https://firebase.google.com/pricing" rel="noopener noreferrer" target="_blank">Firebase</a></td><td>Yes, with daily limits</td><td>Pay for what you use</td></tr>
+        <tr data-for="code"><th scope="row">Code storage<br>every saved version</th><td><a href="https://github.com/pricing" rel="noopener noreferrer" target="_blank">GitHub</a></td><td>Yes, including private projects</td><td>$4 per person</td></tr>
+        <tr data-for="payments"><th scope="row">Payments</th><td><a href="https://stripe.com/pricing" rel="noopener noreferrer" target="_blank">Stripe</a></td><td>No monthly fee</td><td>2.9% + 30¢ per US online card payment</td></tr>
+        <tr data-for="email"><th scope="row">Email your app sends</th><td><a href="https://resend.com/pricing" rel="noopener noreferrer" target="_blank">Resend</a></td><td>3,000 a month, up to 100 a day</td><td>$20</td></tr>
+        <tr><th scope="row">Design</th><td><a href="https://www.figma.com/pricing/" rel="noopener noreferrer" target="_blank">Figma</a></td><td>Yes, limited</td><td>See its page</td></tr>
+        <tr><th scope="row">Design</th><td><a href="https://www.canva.com/pricing/" rel="noopener noreferrer" target="_blank">Canva</a></td><td>Yes, limited</td><td>See its page</td></tr>
+        <tr data-for="visitors"><th scope="row">Visitor numbers</th><td><a href="https://plausible.io/#pricing" rel="noopener noreferrer" target="_blank">Plausible</a></td><td>30-day trial</td><td>$9</td></tr>
+        <tr data-for="visitors"><th scope="row">Visitor numbers</th><td><a href="https://posthog.com/pricing" rel="noopener noreferrer" target="_blank">PostHog</a></td><td>1 million events a month</td><td>Pay for what you use</td></tr>
+        <tr data-for="address"><th scope="row">Domain name</th><td><a href="https://porkbun.com/tld/com" rel="noopener noreferrer" target="_blank">Porkbun</a></td><td>None</td><td>$11.81 a year for a .com</td></tr>
+        <tr data-for="address"><th scope="row">Domain name</th><td><a href="https://www.cloudflare.com/products/registrar/" rel="noopener noreferrer" target="_blank">Cloudflare Registrar</a></td><td>None</td><td>Sold at cost</td></tr>
+      </tbody></table></div>
+      <p class="sources">Checked on 18 December 2026, on the same terms as the prices above.</p></div>
+      <div class="next"><button type="button" class="btn ghost" data-stop="plan">Back</button><button type="button" class="btn" data-stop="market">Next: Market</button></div>
+    </section>
+
+    <section class="stop" id="market" aria-labelledby="market-h">
+      <span class="plac">Stop 6 of 7 · Market</span>
+      <h2 id="market-h" tabindex="-1">Find ten customers by hand.</h2>
+      <p class="lede">Work down this list. Each route costs more time or money than the one before, so move on once you know what makes people say yes.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="market" id="market-1"><span>I can say who it's for and what it does in one sentence.</span></label></li>
+        <li><label><input type="checkbox" name="market" id="market-2"><span>I invited ten people one at a time, not with a mass email.</span></label></li>
+        <li><label><input type="checkbox" name="market" id="market-3"><span>Google can find my site, and I checked that no page is hidden by accident.</span></label></li>
+    </ul>
+      <h3 class="sub">How to do it</h3>
+      <ol class="loop">
+      <li class="glass"><strong>People you know</strong>Ask who has this problem, not who wants to buy. Cost: your time.</li>
+      <li class="glass"><strong>Where they gather</strong>Join the groups they already use. Be useful for two weeks before you mention your product.</li>
+      <li class="glass"><strong>Search</strong>Write one honest page for each question customers ask you. Expect months, not days.</li>
+      <li class="glass"><strong>Launch day</strong>Product Hunt is free and brings other builders. Useful feedback, though often not your customers.</li>
+      <li class="glass"><strong>Paid ads</strong>Last. Only once strangers are already buying, with a daily limit you could afford to lose.</li>
+    </ol>
+      <h3 class="sub">Free tools</h3>
+      <ul class="links">
+        <li><a href="https://search.google.com/search-console/about" rel="noopener noreferrer" target="_blank">Google Search Console</a>See whether Google can find your pages, and what people searched for.</li>
+        <li data-for="business" data-more><a href="https://business.google.com/us/business-profile/" rel="noopener noreferrer" target="_blank">Google Business Profile</a>For businesses that meet customers in person or serve a local area.</li>
+        <li data-more><a href="https://www.producthunt.com" rel="noopener noreferrer" target="_blank">Product Hunt</a>Launch from your own account. Never pay for votes.</li>
+        <li data-for="business"><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="noopener noreferrer" target="_blank">US rules for marketing email</a>Include a postal address and honor opt-outs within 10 business days.</li>
+      </ul>
+      <div class="next"><button type="button" class="btn ghost" data-stop="services">Back</button><button type="button" class="btn" data-stop="founder">Next: Founder</button></div>
+    </section>
+
+    <section class="stop" id="founder" aria-labelledby="founder-h">
+      <span class="plac">Stop 7 of 7 · Founder</span>
+      <h2 id="founder-h" tabindex="-1">You're running a business now.</h2>
+      <p class="lede">Free help for the parts no AI tool should decide for you. These links are for the United States.</p>
+      <ul class="todo">
+        <li><label><input type="checkbox" name="founder" id="founder-1"><span>Business money has its own bank account.</span></label></li>
+        <li><label><input type="checkbox" name="founder" id="founder-2"><span>I searched for my business name before I spent money on it.</span></label></li>
+        <li><label><input type="checkbox" name="founder" id="founder-3"><span>I booked one free session with a mentor or adviser.</span></label></li>
+    </ul>
+      <h3 class="sub">What helps</h3>
+      <ul class="links">
+        <li><a href="https://www.score.org" rel="noopener noreferrer" target="_blank">SCORE</a>Free mentoring from experienced business owners.</li>
+        <li data-more><a href="https://americassbdc.org/find-your-sbdc/" rel="noopener noreferrer" target="_blank">Small Business Development Centers</a>Local advisers, at no cost.</li>
+        <li data-more><a href="https://www.sba.gov/business-guide" rel="noopener noreferrer" target="_blank">Small Business Administration</a>Free or low-cost advice, and free online courses.</li>
+        <li data-more><a href="https://www.startupschool.org" rel="noopener noreferrer" target="_blank">Y Combinator Startup School</a>A free course, one to two hours a week for about seven weeks.</li>
+        <li data-more><a href="https://www.ycombinator.com/library" rel="noopener noreferrer" target="_blank">Y Combinator Library</a>Articles and talks on finding customers, pricing and raising money.</li>
+        <li data-for="business"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" rel="noopener noreferrer" target="_blank">Get a tax ID number (EIN)</a>Free from the IRS. Sites that charge for one are middlemen.</li>
+        <li><a href="https://www.uspto.gov/trademarks/search" rel="noopener noreferrer" target="_blank">Trademark search</a>Check a name before you print it on anything.</li>
+        <li data-for="data business" data-more><a href="https://www.ftc.gov/business-guidance/privacy-security" rel="noopener noreferrer" target="_blank">Privacy and security rules</a>Plain guidance from the Federal Trade Commission.</li>
+      </ul>
+      <p class="sources">This page is general information, not legal, tax or financial advice.</p>
+      <div class="next"><button type="button" class="btn ghost" data-stop="market">Back</button><button type="button" class="btn" data-go="setup">Back to my setup</button></div>
+    </section>
+
+  </div>
+
+  <div class="foot" id="foot" hidden><span id="where" role="status">Saved in this browser only. Nothing you enter is sent to us.</span><button type="button" class="quiet" id="reset">Clear everything</button></div>
+
+  <section id="account" aria-labelledby="account-h">
+    <div class="glass join">
+      <div>
+        <span class="plac">Free account · beta</span>
+        <h2 id="account-h">Take your path with you.</h2>
+        <p>A free account saves your setup, decisions and progress, so you can open them on another device. Everything on this page works without one.</p>
+      </div>
+      <a class="btn" href="account.html">Sign up or sign in</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Arkyser (AR-kye-zer), by Proctre LLC</span>
+    <span><a href="privacy.html">Privacy and beta terms</a></span>
+  </footer>
+</div>
+
+<script src="arkyser.js"></script>
+<script src="start-rules.js"></script>
+<script src="start.js"></script>
+<script src="account-config.js"></script>
+<script src="account-api.js"></script>
+<script src="path-sync.js"></script>
+</body>
+</html>
