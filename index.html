@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
 <script>/* Apply the saved theme before the page paints, so it never flashes dark first. */try{if(localStorage.getItem('proctre-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f4efe4'}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,43 +68,53 @@
 </div></header>
 
 <main id="main">
-	<section id="mission" class="hero"><div class="wrap">
-		<h1 class="wide hero-justify"><span class="ln">Get plain-language tools</span> <span class="ln">that put you <mark>in charge</mark> of</span> <span class="ln">your money, time and habits.</span></h1>
-		<p class="lede">Too many people are never taught how to manage their money, time or habits, and plenty of companies profit from that gap. <strong>Proctre exists to close it</strong>, with plain-language tools for everyday life.</p>
-		<p class="jump"><a href="/about/#origin">Read how a joke became a company</a></p>
+	<section id="mission" class="hero hero-split"><div class="wrap">
+		<h1 class="wide">Get plain-language tools that put you <mark>in charge</mark> of your money, time and habits.</h1>
+		<div class="hero-side">
+			<p class="lede">Too many people are never taught how to manage their money, time or habits, and plenty of companies profit from that gap. <strong>Proctre exists to close it</strong>, with plain-language tools for everyday life.</p>
+			<p class="jump"><a href="/about/#origin">Read how a joke became a company</a></p>
+		</div>
 	</div></section>
 
-	<section id="tools" class="lineup" aria-labelledby="tools-h">
-		<h2 id="tools-h" class="label tools-h">The tools</h2>
-		<a id="compositr" class="pick lead" style="--c:var(--violet)" href="https://compositr.com" target="_blank" rel="noopener">
-			<div class="label pick-top"><span>01 &middot; Online now</span><span>compositr.com</span></div>
-			<div class="lead-in">
-				<h3 class="wide">Compositr</h3>
-				<p>A writing app for everyone. Gather your notes, quotes and ideas in one place, then shape them into a finished piece: an essay, a talk, a letter or a book.</p>
-			</div>
-			<div class="go">Open Compositr <span aria-hidden="true">&rarr;</span></div>
-		</a>
-		<div class="side">
-			<a id="arkyser" class="pick" style="--c:var(--orange)" href="/arkyser/">
-				<div class="label pick-top"><span>02 &middot; Free beta</span><span class="go" aria-hidden="true"><span>&rarr;</span></span></div>
-				<h3 class="wide">Arkyser</h3>
-				<p>Build with AI and know what you're getting into. A free starting path shows which tools to use, what they cost and what can go wrong. Daily checks for live sites are in testing.</p>
+	<section id="tools" aria-labelledby="tools-h">
+		<h2 id="tools-h" class="sr-only">The tools</h2>
+		<!-- Featured tools: same frame, each in its own brand colour. -->
+		<div class="featured">
+			<a id="compositr" style="--c:var(--rust)" href="https://compositr.com" target="_blank" rel="noopener">
+				<div class="feature-text">
+					<div class="brand"><span class="logo logo-compositr" aria-hidden="true">C</span><h3 class="wide">Compositr</h3></div>
+					<p>A writing app for everyone. Gather your notes, quotes and ideas in one place, then shape them into a finished piece: an essay, a talk, a letter or a book.</p>
+					<span class="status">Online now</span>
+					<span class="go">Open Compositr <span aria-hidden="true">&rarr;</span></span>
+				</div>
+				<div class="screen"><img src="img/compositr-app.webp" width="1165" height="805" alt="Compositr's writing page, with a saved quote dropped into the text and a library of quotes beside it"></div>
 			</a>
-			<a id="working-dollars" class="pick" style="--c:var(--green)" href="https://workingdollars.com/" target="_blank" rel="noopener">
-				<div class="label pick-top"><span>03 &middot; On standby</span><span class="go" aria-hidden="true"><span>&rarr;</span></span></div>
-				<h3 class="wide">Working Dollars</h3>
-				<p>A step-by-step money plan for everyday households. Make your dollars work harder than you do.</p>
+			<a id="working-dollars" style="--c:var(--teal)" href="https://workingdollars.com/" target="_blank" rel="noopener">
+				<div class="feature-text">
+					<div class="brand"><img class="logo" src="img/working-dollars-logo.svg" width="48" height="48" alt=""><h3 class="wide">Working Dollars</h3></div>
+					<p>A step-by-step money plan for everyday households. Make your dollars work harder than you do.</p>
+					<span class="status">Invite-only beta</span>
+					<span class="go">Visit Working Dollars <span aria-hidden="true">&rarr;</span></span>
+				</div>
+				<div class="screen screen-phone"><img src="img/working-dollars-app.webp" width="780" height="1560" alt="Working Dollars on a phone: November is ready to close, with numbered steps and one button to start"></div>
 				<!-- PLACEHOLDER: launch-updates signup, if wanted later. -->
 			</a>
-			<a id="fulcra" class="pick" style="--c:var(--cyan)" href="/fulcra/">
-				<div class="label pick-top"><span>04 &middot; Early release</span><span class="go" aria-hidden="true"><span>&rarr;</span></span></div>
-				<h3 class="wide">Fulcra</h3>
-				<p>Private accounting for companies and nonprofits that run their own books, and the firms that keep books for clients. Books, statements, filing deadlines and tax estimates, kept on your own computer.</p>
+		</div>
+		<div class="also wrap">
+			<a id="arkyser" href="/arkyser/">
+				<div class="brand"><img class="logo" src="/arkyser/logo/icon.svg" width="48" height="48" alt=""><h3 class="wide">Arkyser</h3></div>
+				<p>Build with AI and know what you're getting into. A free starting path shows which tools to use, what they cost and what can go wrong. Daily checks for live sites are in testing.</p>
+				<span class="status">Free beta</span>
 			</a>
-			<a id="evidence-weighed" class="pick" style="--c:var(--block-plain)" href="https://evidenceweighed.org" target="_blank" rel="noopener">
-				<div class="label pick-top"><span>05 &middot; In development</span><span class="go" aria-hidden="true"><span>&rarr;</span></span></div>
-				<h3 class="wide">Evidence Weighed</h3>
+			<a id="fulcra" href="/fulcra/">
+				<div class="brand"><span class="logo logo-fulcra" aria-hidden="true">F</span><h3 class="wide">Fulcra</h3></div>
+				<p>Private accounting for companies and nonprofits that run their own books, and the firms that keep books for clients. Books, statements, filing deadlines and tax estimates, kept on your own computer.</p>
+				<span class="status">Early release</span>
+			</a>
+			<a id="evidence-weighed" href="https://evidenceweighed.org" target="_blank" rel="noopener">
+				<div class="brand"><img class="logo" src="img/evidence-weighed-logo.svg" width="48" height="48" alt=""><h3 class="wide">Evidence Weighed</h3></div>
 				<p>A place to weigh the strongest arguments about the biggest questions, with every claim tied to its sources, for readers of any age, any faith or none.</p>
+				<span class="status">Early preview</span>
 			</a>
 		</div>
 	</section>

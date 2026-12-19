@@ -6,6 +6,8 @@
   /* Brand palette: fixed in both themes. Bright colours are block fills; --ink is the text on them. */
   --navy:#0c1a26; --navy-2:#13273a; --paper:#f4efe4; --paper-2:#b9c2c6;
   --orange:#ff7a1a; --violet:#a592ff; --green:#3fd68a; --cyan:#4cc8e6; --ink:#0c1a26;
+  /* Featured brands' own colours, fixed in both themes; white text on them. */
+  --rust:#9c4a22; --teal:#0d6e6d;
   /* Theme roles: dark is the default; [data-theme="light"] below swaps only these. */
   color-scheme:dark;
   --bg:var(--navy); --bg-2:var(--navy-2); --fg:var(--paper); --fg-2:var(--paper-2);
@@ -35,6 +37,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:
 .skip{position:absolute;left:-999px;top:0;padding:10px 14px;background:var(--fg);color:var(--bg);font-weight:700}
 .skip:focus{left:8px;top:8px;z-index:30}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Read by screen readers, not shown. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
 .wide{font-family:var(--f-display);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .label{font:700 13px/1.2 var(--f-display);font-stretch:110%;letter-spacing:.14em;text-transform:uppercase}
@@ -61,11 +65,14 @@ main [id]{scroll-margin-top:84px}
 /* Hero */
 .hero .wrap{display:grid;gap:30px;padding-block:clamp(36px,7vw,90px) clamp(52px,8vw,104px)}
 .hero h1{font-size:clamp(1.9rem,5vw,3.9rem);line-height:1.02;max-width:19ch}
-/* Home headline: on wider screens, three set lines sized to fill the full width as a justified block. */
-@media (min-width:761px){
-  .hero h1.hero-justify{max-width:none;font-size:calc((min(100vw - 24px, var(--max)) - 2 * var(--gutter)) / 21.4)}
-  .hero-justify .ln{display:block;text-align:justify;text-align-last:justify}
-  .hero-justify .ln:nth-child(-n+2){letter-spacing:.07em}
+/* Home page: headline on the left, introduction beside it on wider screens. */
+.hero-split .wrap{gap:24px 56px;align-items:end;padding-block:clamp(32px,4.5vw,60px) clamp(36px,5vw,64px)}
+.hero-split h1{font-size:clamp(1.7rem,3.2vw,2.55rem);max-width:none}
+.hero-split mark{white-space:nowrap}
+.hero-split .lede{font-size:clamp(1.12rem,1.5vw,1.25rem)}
+.hero-side{display:grid;gap:18px}
+@media (min-width:900px){
+  .hero-split .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 }
 .hero h1 mark{background:var(--orange);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lede{font:400 clamp(1.15rem,1.9vw,1.45rem)/1.5 var(--f-text);max-width:52ch}
@@ -76,8 +83,6 @@ main [id]{scroll-margin-top:84px}
 
 /* Brands: flat colour blocks, two to a row, edge to edge. Each block sets its own colour with --c. */
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-/* Section label above the blocks, lined up with the page column. */
-.tools-h{grid-column:1 / -1;width:100%;max-width:var(--max);margin-inline:auto;padding:0 var(--gutter) 18px;color:var(--orange-text)}
 .tool{background:var(--c);color:var(--ink);text-decoration:none;padding:clamp(30px,5vw,64px) var(--gutter) clamp(34px,5vw,64px)}
 .tool .in{display:grid;gap:18px;align-content:start;width:100%;max-width:calc(var(--max) / 2 - var(--gutter) * 2)}
 .tools .tool:nth-of-type(odd) .in{margin-left:auto}
@@ -89,28 +94,39 @@ main [id]{scroll-margin-top:84px}
 .tool:hover .go span{transform:translateX(8px)}
 .tool:hover h3{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
 
-/* Home page tools: the live tool leads in a large block, the others stack beside it.
-   Outer padding lines the text up with the page column on wide screens. */
-.lineup{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);--edge:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)))}
-.pick{display:grid;gap:10px;align-content:start;background:var(--c);color:var(--ink);text-decoration:none}
-.pick:focus-visible{outline-color:var(--ink);outline-offset:-8px}
-.pick-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
-.pick .go span{display:inline-block;transition:transform .2s}
-.pick:hover .go span{transform:translateX(8px)}
-.pick:hover h3{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
-.lead{align-content:space-between;gap:28px;padding:clamp(32px,5vw,64px) clamp(22px,4vw,56px) clamp(34px,5vw,64px) var(--edge)}
-.lead-in{display:grid;gap:20px;max-width:40ch}
-.lead h3{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1}
-.lead p{font:400 clamp(1.2rem,1.7vw,1.4rem)/1.5 var(--f-text)}
-.lead .go{font-weight:800;font-size:1.1rem}
-.side{display:grid}
-.side .pick{padding:clamp(22px,2.6vw,32px) var(--edge) clamp(24px,2.8vw,34px) clamp(20px,3vw,36px)}
-.side h3{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.05}
-.side p{font:400 1.08rem/1.45 var(--f-text);max-width:46ch}
-.side .go{font-size:1.05rem}
-@media (max-width:900px){
-  .lineup{grid-template-columns:minmax(0,1fr)}
-  .lead,.side .pick{padding-inline:var(--gutter)}
+/* Home page tools. Two featured tools sit in matching frames, each in its own brand colour (--c) with a picture
+   of the product cropped by the bottom edge. The others follow in a quiet row with their logos. */
+.brand{display:flex;align-items:center;gap:14px}
+.logo{flex:none;width:48px;height:48px;display:grid;place-items:center}
+.logo-compositr{background:var(--paper);color:var(--rust);font:600 34px/1 var(--f-text)}
+.logo-fulcra{background:var(--navy);color:var(--cyan);font:800 30px/1 var(--f-display);box-shadow:inset 0 0 0 1px rgba(244,239,228,.25)}
+.status{font:600 14px/1.3 var(--f-display)}
+.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1404px;margin-inline:auto;padding-inline:var(--gutter)}
+.featured a{display:grid;grid-template-rows:1fr auto;background:var(--c);color:#fff;text-decoration:none;overflow:hidden}
+.featured a:focus-visible{outline-color:#fff;outline-offset:-8px}
+.feature-text{display:grid;gap:14px;align-content:start;padding:clamp(24px,3vw,40px) clamp(22px,3vw,44px) 30px}
+.featured h3{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.05}
+.featured p{font:400 1.2rem/1.5 var(--f-text);max-width:42ch}
+.featured .go{font-weight:800}
+.featured .go span{display:inline-block;transition:transform .2s}
+.featured a:hover .go span{transform:translateX(8px)}
+.featured a:hover h3,.also a:hover h3{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.screen{height:clamp(250px,27vw,360px);margin-inline:clamp(22px,3vw,44px);overflow:hidden}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.screen-phone{width:min(330px,84%);margin-inline:auto;border:9px solid #14211f;border-bottom:0}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:38px 56px}
+.also a{display:grid;gap:12px;align-content:start;padding:4px 26px;text-decoration:none}
+.also a:first-child{padding-left:0}
+.also a:last-child{padding-right:0}
+.also a + a{border-left:1px solid var(--line)}
+.also h3{font-size:1.1rem;line-height:1.05}
+.also p{font:400 1.06rem/1.45 var(--f-text);color:var(--fg-2)}
+@media (max-width:760px){
+  .featured,.also{grid-template-columns:minmax(0,1fr)}
+  .screen{height:290px}
+  .also{padding-block:10px 30px}
+  .also a,.also a:first-child,.also a:last-child{padding:24px 0}
+  .also a + a{border-left:0;border-top:1px solid var(--line)}
 }
 
 /* The name */

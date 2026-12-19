@@ -31,6 +31,7 @@ Plain static files: no build step, no framework, no package manager.
 | `ledger/index.html` | Redirect from the old `/ledger` address to `/fulcra/` |
 | `404.html` | Error page. Uses root-relative paths (`/style.css`), because it is served at any depth |
 | `style.css` | All styles for every page |
+| `img/` | Product pictures and brand logos for the home page. The pictures come from the products' own public sites; replace them when those screens change |
 | `site.js` | Theme switch, pinned-header hairline, footer year, optional footer email |
 | `_og/card.html` | Source for the 1200×630 share image `og-image.png`. Folders starting with `_` are not published |
 | `sitemap.xml`, `robots.txt` | For search engines. Update `<lastmod>` when a page's content changes |
@@ -42,7 +43,7 @@ Plain static files: no build step, no framework, no package manager.
 - Dark is the default. A sun/moon button in the header switches to light, saved in `localStorage` under `proctre-theme`.
 - Each page's `<head>` has a one-line script that applies a saved light choice before the page paints. It must come **after** the `theme-color` meta tag, which it updates.
 - `style.css` starts with two token groups:
-  - **Brand palette** (`--navy`, `--paper`, `--orange`, `--violet`, `--green`, `--cyan`, `--ink`): the same in both themes.
+  - **Brand palette** (`--navy`, `--paper`, `--orange`, `--violet`, `--green`, `--cyan`, `--ink`): the same in both themes. `--rust` (Compositr) and `--teal` (Working Dollars) are those brands' own colours and take white text.
   - **Theme roles** (`--bg`, `--bg-2`, `--fg`, `--fg-2`, `--orange-text`, `--cyan-text`, `--define-bg`, `--define-fg`, `--block-plain`, `--line`): redefined under `:root[data-theme="light"]`.
 - Rules for new styles:
   - Page and section backgrounds and text use the theme roles. Never use `--navy`, `--paper` or a hex colour directly for those.
@@ -61,6 +62,7 @@ The owner approved this look and rejected others:
 - Little motion. The home page has none beyond small hover nudges. The Fulcra page has gentle load and scroll reveals that respect reduced-motion settings, and its content is visible without them.
 - The owner asked for the site to look "less like AI did it". Avoid decorative effects added for their own sake.
 - For a bigger visual change, show a mockup before editing the live files.
+- Home page tools: Compositr and Working Dollars are featured in matching frames with product pictures; the other brands sit in a smaller row below (the "Showcase" layout, chosen by the owner in December 2026).
 - Keep the owner's wording. Don't trim or rewrite the origin story or other copy unless asked.
 
 ## Changing files
