@@ -67,10 +67,16 @@
       return fail("other");
     }
 
-    function sendCode(email) {
-      return call("POST", "/auth/v1/otp", { email: email, create_user: true }).then(function (r) {
+    // existing: only for people who already have an account, so it never creates one.
+    function sendCode(email, existing) {
+      return call("POST", "/auth/v1/otp", { email: email, create_user: !existing }).then(function (r) {
         if (r.ok) { return; }
-        var code = plain(r.body) ? r.body.error_code : "";
+        var code = plain(r.body) ? r.body.error_code : "", left, e;
+        if (code === "over_email_send_rate_limit") {       // one code a minute each, and an hourly limit for everyone
+          left = /after (\d{1,4}) second/.exec(String(r.body.msg || r.body.message || ""));
+          e = fail(left ? "soon" : "emails"); if (left) { e.seconds = Number(left[1]); }
+          throw e;
+        }
         throw /^(validation_failed|email_address_invalid)$/.test(code) ? fail("email") : trouble(r);
       });
     }
@@ -144,6 +150,7 @@
     }
     return {
       session: session, sendCode: sendCode, verifyCode: verifyCode, signOut: signOut, deleteAccount: deleteAccount,
+      request: authed, trouble: trouble, adopt: keep,      // for the admin portal
       loadPath: loadPath, savePath: savePath, loadUpdates: loadUpdates, saveUpdates: saveUpdates,
       localPath: function () { return read(PATH); }, setLocalPath: function (p) { return write(PATH, p); },
       last: function () { return read(SYNC); }, remember: function (version, data) { var s = session(); return !!s && write(SYNC, { user: s.id, version: version, text: canon(data || {}) }); }
@@ -154,6 +161,8 @@
     email: "That email address doesn't look right. Check it and try again.",
     code: "That code didn't work. Check it, or ask for a new one.",
     limit: "Too many tries. Wait a few minutes, then try again.",
+    soon: "We can only send one code a minute. If you already have one, use the newest. If not, wait a minute and ask again.",
+    emails: "We can't send any more codes right now. If you already have one, use the newest. If not, try again in an hour.",
     closed: "Sign-up is closed right now. The starter path works without an account.",
     offline: "We couldn't reach the sign-in service. Check your connection and try again.",
     storage: "Your browser is blocking saved data, so we can't keep you signed in.",

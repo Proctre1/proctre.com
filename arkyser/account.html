@@ -58,6 +58,7 @@
           <label for="email">Email address</label>
           <input id="email" type="email" autocomplete="email" maxlength="254" required>
           <button class="btn" id="send" type="submit">Email me a code</button>
+          <p class="small"><button type="button" class="link" id="have">I already have a code</button></p>
           <p class="small">By continuing, you confirm you're 18 or older and agree to the <a href="privacy.html">privacy notice and beta terms</a>.</p>
         </div>
       </form>
@@ -65,7 +66,8 @@
       <form id="f-code" action="#" novalidate>
         <div id="s-code" hidden>
           <h2>Enter your code</h2>
-          <p>We sent it to <b id="sent-to"></b>. Check your junk folder if it isn't there in a minute.</p>
+          <p id="sent-new">We sent it to <b id="sent-to"></b>. Check your junk folder if it isn't there in a minute.</p>
+          <p id="sent-before" hidden>Use the code from the newest email to <b id="sent-for"></b>.</p>
           <label for="code">Code from the email</label>
           <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
           <button class="btn" id="check" type="submit">Sign in</button>

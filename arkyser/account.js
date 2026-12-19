@@ -7,7 +7,7 @@
     VIEWS.forEach(function (v) { $("s-" + v).hidden = v !== view; });
     if (focus) { $(focus).focus(); }
   }
-  function say(words) { $("say").textContent = words || ""; $("say").hidden = !words; }
+  function say(words) { $("say").textContent = words || ""; $("say").hidden = !words; if (words) { $("say").scrollIntoView({ block: "nearest" }); } }
   // Runs one job at a time and always gives the button back.
   function job(button, work) {
     if (button.disabled) { return; }
@@ -17,10 +17,14 @@
       say(A.words(e));
     }).then(function () { button.disabled = false; });
   }
-  function pause() {                                       // the service allows one code a minute
-    var left = 60, b = $("again"); clearInterval(wait); b.disabled = true;
+  function pause(seconds) {                                // the service allows one code a minute
+    var left = seconds || 60, b = $("again"); clearInterval(wait); b.disabled = true;
     function tick() { b.textContent = left ? "Send a new code in " + left + "s" : "Send a new code"; b.disabled = left > 0; if (!left) { clearInterval(wait); } left--; }
     tick(); wait = setInterval(tick, 1000);
+  }
+  function enterCode(sent) {
+    $("sent-new").hidden = !sent; $("sent-before").hidden = sent;
+    $("sent-to").textContent = $("sent-for").textContent = address; $("code").value = ""; show("code", "code");
   }
   function account(focus) {
     $("who").textContent = c.session().email; show("in", focus);
@@ -34,14 +38,29 @@
 
   $("f-email").addEventListener("submit", function (e) {
     e.preventDefault(); address = $("email").value.trim();
-    job($("send"), function () { return c.sendCode(address).then(function () { $("sent-to").textContent = address; $("code").value = ""; show("code", "code"); pause(); }); });
+    job($("send"), function () {
+      return c.sendCode(address).then(function () { enterCode(true); pause(); }, function (x) {
+        if (x.kind === "soon") { enterCode(false); pause(x.seconds); }   // one was sent moments ago, so let them use it
+        throw x;
+      });
+    });
+  });
+  $("have").addEventListener("click", function () {
+    address = $("email").value.trim();
+    if (!/^\S+@\S+$/.test(address)) { say(A.words({ kind: "email" })); $("email").focus(); return; }
+    say(""); clearInterval(wait); $("again").disabled = false; $("again").textContent = "Send a new code"; enterCode(false);
   });
   $("f-code").addEventListener("submit", function (e) {
     e.preventDefault(); var code = $("code").value.replace(/\D/g, "");
     if (code.length < 6) { say(A.words({ kind: "code" })); $("code").focus(); return; }
     job($("check"), function () { return c.verifyCode(address, code).then(function () { clearInterval(wait); account("in-h"); }); });
   });
-  $("again").addEventListener("click", function () { job($("again"), function () { return c.sendCode(address).then(function () { say("We've sent a new code. The old one no longer works."); }); }).then(pause); });
+  $("again").addEventListener("click", function () {
+    var left = 60;
+    job($("again"), function () {
+      return c.sendCode(address).then(function () { say("We've sent a new code. The old one no longer works."); }, function (x) { left = x.seconds || 60; throw x; });
+    }).then(function () { pause(left); });
+  });
   $("other").addEventListener("click", function () { say(""); clearInterval(wait); show("email", "email"); });
   $("updates").addEventListener("change", function () {
     var box = $("updates"), want = box.checked; say(""); box.disabled = true;

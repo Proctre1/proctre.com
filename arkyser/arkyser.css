@@ -177,7 +177,7 @@ p { margin: 0 0 12px; }
 .desk .small { font-size: 14px; margin: 18px 0 0; }
 .desk .tickbox { display: flex; gap: 12px; align-items: flex-start; font: 16px/1.4 var(--text); margin-top: 24px; } .tickbox input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--mark); }
 .link { text-decoration: underline; text-underline-offset: 3px; color: var(--mark); padding: 8px 0; margin-right: 18px; } .link:disabled { color: var(--dim); text-decoration: none; cursor: default; }
-.desk .say-box { border: 1px solid var(--caut); color: var(--mark); padding: 12px 14px; margin-bottom: 20px; }
+.desk .say-box { scroll-margin-top: 120px; border: 1px solid var(--caut); color: var(--mark); padding: 12px 14px; margin-bottom: 20px; }
 .desk .sure { border-top: 1px solid var(--ring); margin-top: 18px; padding-top: 18px; } .sure .link { margin-left: 16px; }
 .plain { padding-top: 64px; max-width: 70ch; } .plain h2 { font-size: 26px; margin-top: 36px; } .plain h1.page { max-width: none; } .plain li { margin: 6px 0; }
 [hidden] { display: none !important; }
