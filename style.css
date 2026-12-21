@@ -293,6 +293,17 @@ main [id]{scroll-margin-top:84px}
   .tools,.story .wrap{grid-template-columns:minmax(0,1fr)}
   .tool .in{max-width:none}
 }
+/* Small phones: a slightly smaller logo and tighter gaps, so the header fits without sideways scrolling. */
+@media (max-width:400px){
+  .top .wrap{gap:12px}
+  .mark{font-size:20px}
+  .nav.nav-site{gap:14px;margin-right:12px}
+}
+@media (max-width:345px){
+  .top .wrap{gap:8px}
+  .mark{font-size:17px}
+  .nav.nav-site{gap:12px;margin-right:10px}
+}
 @media (max-width:900px){
   .lg-hero .wrap,.lg-define .wrap,.lg-levers .wrap,.lg-homesec .wrap{grid-template-columns:minmax(0,1fr)}
   .lg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
