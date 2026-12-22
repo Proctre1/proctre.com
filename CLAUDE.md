@@ -29,6 +29,7 @@ Plain static files: no build step, no framework, no package manager.
 | `about/index.html` | About page: where the name comes from, the origin story and the standing orders |
 | `fulcra/index.html` | Fulcra product page (`<body class="ledger">`); has its own inline motion script |
 | `ledger/index.html` | Redirect from the old `/ledger` address to `/fulcra/` |
+| `privacy/index.html` | Privacy policy for proctre.com and Fulcra. Arkyser keeps its own at `arkyser/privacy.html`. Linked from every footer |
 | `404.html` | Error page. Uses root-relative paths (`/style.css`), because it is served at any depth |
 | `style.css` | All styles for every page |
 | `img/` | Product pictures and brand logos for the home page. The pictures come from the products' own public sites; replace them when those screens change |
@@ -67,7 +68,7 @@ The owner approved this look and rejected others:
 
 ## Changing files
 
-- **Every time `style.css` or `site.js` changes, raise the `?v=` number on its link in all four pages** (`index.html`, `about/index.html`, `fulcra/index.html`, `404.html`), and keep the number the same on all four. Otherwise returning visitors get an old saved copy.
-- The header (logo, menu, theme button) appears on all four pages. Keep its markup in step across them. The menu is the same Tools / About pair (`nav nav-site`, which stays visible on phones) on the home, About and Fulcra pages; the 404 page has no menu. On the About page, its own link carries `aria-current="page"`.
+- **Every time `style.css` or `site.js` changes, raise the `?v=` number on its link in all five pages** (`index.html`, `about/index.html`, `fulcra/index.html`, `privacy/index.html`, `404.html`), and keep the number the same on all five. Otherwise returning visitors get an old saved copy.
+- The header (logo, menu, theme button) appears on all five pages. Keep its markup in step across them. The menu is the same Tools / About pair (`nav nav-site`, which stays visible on phones) on the home, About, Fulcra and Privacy pages; the 404 page has no menu. On the About page, its own link carries `aria-current="page"`.
 - When the share image changes: edit `_og/card.html`, render it (command at the top of that file), then raise the `?v=` on `og-image.png` in the `og:image` and `twitter:image` tags of each page that uses it.
 - Section links in the header jump to `id`s inside `<main>`. Those sections leave room for the pinned header through `scroll-margin-top`.
