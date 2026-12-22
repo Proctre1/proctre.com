@@ -72,3 +72,12 @@ The owner approved this look and rejected others:
 - The header (logo, menu, theme button) appears on all five pages. Keep its markup in step across them. The menu is the same Tools / About pair (`nav nav-site`, which stays visible on phones) on the home, About, Fulcra and Privacy pages; the 404 page has no menu. On the About page, its own link carries `aria-current="page"`.
 - When the share image changes: edit `_og/card.html`, render it (command at the top of that file), then raise the `?v=` on `og-image.png` in the `og:image` and `twitter:image` tags of each page that uses it.
 - Section links in the header jump to `id`s inside `<main>`. Those sections leave room for the pinned header through `scroll-margin-top`.
+
+## Security policy
+
+- The five main pages and `ledger/index.html` carry the same `Content-Security-Policy` and `referrer` meta tags, right after `<meta charset>`. Keep them identical across those six pages. GitHub Pages can't send custom response headers, so X-Frame-Options, X-Content-Type-Options and Permissions-Policy aren't possible without a proxy such as Cloudflare in front.
+- The policy runs only script files from proctre.com plus three scripts written into pages, each allowed by a `sha256-` fingerprint of its exact text: the theme one-liner (all five pages), the Fulcra motion script, and the `/ledger/` redirect. **Changing even one character of any of them stops it running** until the fingerprint is updated in all six pages. Prefer putting new code in `site.js`.
+- Compute a fingerprint with: `python -c "import hashlib,base64,sys;print(base64.b64encode(hashlib.sha256(sys.stdin.read().replace('\r\n','\n').encode()).digest()).decode())" < snippet.txt`, where `snippet.txt` holds exactly the text between `<script>` and `</script>`.
+- Anything new from another site (fonts, analytics, embeds, payment buttons) must be added to the policy first, or browsers will block it.
+- `/arkyser/` pages have no policy yet; Arkyser's own session owns those files. A tested policy for them must also allow its Supabase address and the Print button on `sample-recovery-plan.html`.
+- After any change, preview each page with the browser console open (F12) and check for "Refused to..." messages.
