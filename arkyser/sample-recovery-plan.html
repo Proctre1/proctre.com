@@ -2,17 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://ktfiorfhxmcqachalbwr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample recovery plan · Arkyser Site Vault</title>
 <meta name="robots" content="noindex">
-<script>
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  })();
-</script>
+<script src="theme.js"></script>
 <style>
   :root {
     --din: "Bahnschrift", "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -148,7 +143,7 @@
 <main class="doc">
   <div class="tools">
     <a class="back" href="security.html#recovery">← Back to the recovery advice</a>
-    <button type="button" onclick="window.print()">Print or save as PDF</button>
+    <button type="button" id="print-plan">Print or save as PDF</button>
   </div>
 
   <div class="title">
@@ -293,17 +288,6 @@
 
   <p class="note">This plan is drafted by Arkyser from the vault contents and confirmed by the site owner. It is guidance, not a guarantee: always keep the original vault copy untouched until the restored site is confirmed working. Sample document; Harbor Lane Bakery and everyone named here are fictional.</p>
 </main>
-<script>
-  // Counts ticked items in the step 2 checklist. Nothing is saved or sent anywhere.
-  (function () {
-    var boxes = document.querySelectorAll("#keys input");
-    var out = document.getElementById("keys-progress");
-    function count() {
-      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
-      out.textContent = n + " of " + boxes.length + " done" + (n === boxes.length ? ". Safe to start restoring." : "");
-    }
-    boxes.forEach(function (b) { b.addEventListener("change", count); });
-  })();
-</script>
+<script src="recovery-plan.js"></script>
 </body>
 </html>
