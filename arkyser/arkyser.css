@@ -210,3 +210,9 @@ footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--seam);
   .ready, .gaps, .plans, .plans.two, .doors { grid-template-columns: 1fr; }
   section { padding-top: 64px; }
 }
+
+/* Why Arkyser */
+.story { max-width: 62ch; } .story p { margin: 0 0 18px; } #why .btn { display: inline-block; margin-top: 24px; }
+.name { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0; } .name > div { padding: 26px 24px; } .name b { font: 700 clamp(44px, 7vw, 84px)/1 var(--din); color: var(--mark); } .name p { margin: 12px 0 0; color: var(--dim); }
+@media (max-width: 640px) { .name { grid-template-columns: 1fr; } }
+.ready p { color: var(--dim); font-size: 16px; } .ready p a { color: var(--mark); }
