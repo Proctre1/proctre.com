@@ -200,15 +200,30 @@ details p { margin: 12px 0 0; color: var(--mid); max-width: 64ch; }
 
 footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--seam); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--mid); }
 
-@media (max-width: 900px) {
-  .panel { padding: 0 22px 32px; }
-  header { flex-wrap: wrap; gap: 16px; }
+/* The menu gets its own row before it would wrap. */
+@media (max-width: 1120px) {
+  header { flex-wrap: wrap; gap: 16px; padding: 14px 0 10px; }
   nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 20px; scrollbar-width: none; }
   nav a { white-space: nowrap; }
-  header { padding: 14px 0 10px; }
+}
+@media (max-width: 900px) {
+  .panel { padding: 0 22px 32px; }
   .hero, .checks, .finding, .recovery, .join, .account { grid-template-columns: 1fr; gap: 32px; }
   .ready, .gaps, .plans, .plans.two, .doors { grid-template-columns: 1fr; }
   section { padding-top: 64px; }
+}
+
+/* Phones: a Menu button opens the full list. Without scripts, the swipeable row stays. */
+.menu { display: none; }
+@media (max-width: 760px) {
+  .js header { flex-wrap: nowrap; justify-content: space-between; }
+  .js .menu { display: block; font: 700 12px/1 var(--din); letter-spacing: .14em; text-transform: uppercase; padding: 15px 16px; min-width: 84px; background: var(--glass); color: var(--mark); }
+  .js nav, .js .theme { display: none; }
+  .js .open .theme { display: grid; position: absolute; top: 100%; left: 0; right: 0; height: 48px; }
+  .js .open nav { display: block; position: absolute; top: calc(100% + 48px); left: 0; right: 0; width: auto; max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); overflow: auto; background: var(--panel); border: 1px solid var(--seam); box-shadow: 0 18px 24px -14px rgba(0, 0, 0, .55); }
+  .js nav a { display: block; font-size: 14px; padding: 16px; border-top: 1px solid var(--seam); }
+  .js nav a:first-child { border-top: 0; }
+  .js nav a:focus-visible { outline-offset: -3px; }
 }
 
 /* Why Arkyser */
