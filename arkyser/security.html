@@ -40,16 +40,16 @@
     <p class="lede" style="margin-bottom:28px">AI tools are good at making things work. Making them safe is easy to miss, because an unlocked site looks exactly like a locked one. You can act on all of this today, with or without Arkyser.</p>
     <ul class="doors">
       <li class="glass">
-        <span class="st soon">Arkyser check in development</span>
+        <span class="st now">Arkyser checks this · in testing</span>
         <h3>Secret keys left in your site's code</h3>
         <p>Anything your site sends to a browser can be read by anyone, including a key an AI tool put in the wrong place.</p>
         <p class="lock"><b>Lock it</b>Keep secret keys on the server only. If one has ever been public, replace it. Hiding it isn't enough.</p>
       </li>
       <li class="glass">
-        <span class="st you">You check this one</span>
+        <span class="st now">Arkyser checks part of this · in testing</span>
         <h3>A database anyone can read</h3>
         <p>Without access rules, a stranger may be able to read or change your customers' records directly, without using your site.</p>
-        <p class="lock"><b>Lock it</b>Turn on access rules for every table. Then test signed out, and as a second user, that you can't see someone else's data.</p>
+        <p class="lock"><b>Lock it</b>Turn on access rules for every table. Then test signed out, and as a second user, that you can't see someone else's data. Our check covers only the signed-out part, for Supabase and Firebase.</p>
       </li>
       <li class="glass">
         <span class="st you">You check this one</span>
@@ -94,6 +94,7 @@
       <p>Paste this into the tool you built with. It asks for a report first, so nothing changes until you agree.</p>
       <div class="prompt" id="doors-prompt">Review this project for security problems. Do not change anything yet. Check: 1) secret keys or tokens in code that reaches the browser, or saved in the project's history; 2) database tables that a signed-out visitor, or a different signed-in user, could read or change; 3) pages or actions that should need a sign-in but don't; 4) missing security headers. Never print a full secret, only its name and where it is. List what you found in plain English, most serious first, with the fix for each one, what could break, and how I can confirm it worked. If you could not check something, say so.</div>
       <button class="copy" type="button" data-copy="doors-prompt">Copy security prompt</button>
+      <p style="margin-top:16px">Starting something new? <a href="start.html" style="color:var(--mark)">Answer seven questions</a> for a full set of prompts written for your setup.</p>
     </div>
   </section>
 

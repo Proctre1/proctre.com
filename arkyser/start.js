@@ -2,7 +2,7 @@
 // What to suggest lives in start-rules.js. Everything stays in this browser.
 (function () {
   "use strict";
-  var R = window.StarterRules;
+  var R = window.StarterRules, P = window.StarterPrompts;
   var KEY = "starter-pathway-v2";
   var STATUS = [["open", "Open"], ["leaning", "Leaning"], ["decided", "Decided"]];
   var VIEWS = ["questions", "setup", "path"];
@@ -317,14 +317,39 @@
     if (state.log.length) { out.push("", "HISTORY"); state.log.forEach(function (l) { out.push("- " + when(l.at) + ": " + l.text); }); }
     return out.join("\n");
   }
-  function said(t) { $("plan-said").textContent = t; setTimeout(function () { $("plan-said").textContent = ""; }, 4000); }
+  function said(t, where) { var n = $(where || "plan-said"); n.textContent = t; setTimeout(function () { n.textContent = ""; }, 4000); }
+  function download(words, file, where) {
+    var url = URL.createObjectURL(new Blob([words], { type: "text/plain" })), a = el("a"); a.href = url; a.download = file;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); said("Saved as " + file + ".", where);
+  }
   $("copy-plan").addEventListener("click", function () {
     var fail = function () { said("Your browser blocked copying. Use Download instead."); };
     if (navigator.clipboard) { navigator.clipboard.writeText(planText()).then(function () { said("Copied."); }, fail); } else { fail(); }
   });
   $("save-plan").addEventListener("click", function () {
-    var url = URL.createObjectURL(new Blob([planText()], { type: "text/plain" })), a = el("a"); a.href = url; a.download = "my-setup.txt";
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); said("Saved as my-setup.txt.");
+    download(planText(), "my-setup.txt");
+  });
+
+  // --- the full set of prompts, written from the setup (start-prompts.js)
+  function prompts() { return P.build(state.answers, setup, state.plan, R.TOOLS); }
+  function paintPrompts() {
+    if (!complete) { return; }
+    var open = all("#prompt-list details[open]").map(function (d) { return d.dataset.prompt; }), box = $("prompt-list");
+    box.textContent = "";
+    prompts().forEach(function (p, i) {
+      var d = el("details", "row"), sum = el("summary"), b = el("b", "", (i + 1) + ". " + p.title), words = el("div", "prompt", p.text);
+      words.tabIndex = 0; d.dataset.prompt = p.id; d.open = open.indexOf(p.id) !== -1;
+      b.appendChild(el("small", "", p.when)); sum.appendChild(b); d.appendChild(sum); d.appendChild(words);
+      var copy = button("copy", "Copy prompt", function () {
+        var tell = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = "Copy prompt"; }, 1800); }, fail = function () { tell("Select and copy"); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(p.text).then(function () { tell("Copied"); }, fail); } else { fail(); }
+      });
+      copy.setAttribute("aria-label", "Copy prompt: " + p.title); d.appendChild(copy); box.appendChild(d);
+    });
+    $("prompts-need").hidden = ["what", "who", "must", "not"].every(function (k) { return (state.plan[k] || "").trim(); });
+  }
+  $("save-prompts").addEventListener("click", function () {
+    download(prompts().map(function (p, i) { return (i + 1) + ". " + p.title.toUpperCase() + "\nWhen: " + p.when + "\n\n" + p.text; }).join("\n\n----------------------------------------\n\n"), "my-ai-prompts.txt", "prompts-said");
   });
 
   var form = $("planner");
@@ -339,7 +364,7 @@
     $("plan-prompt").textContent = lines.join("\n");
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); });
-  all("input", form).forEach(function (f) { f.value = state.plan[f.name] || ""; f.addEventListener("input", function () { state.plan[f.name] = f.value; save(); paintPrompt(); }); });
+  all("input", form).forEach(function (f) { f.value = state.plan[f.name] || ""; f.addEventListener("input", function () { state.plan[f.name] = f.value; save(); paintPrompt(); paintPrompts(); }); });
 
   // --- the path: one stop at a time, filtered
   var stop = "learn", boxes = all(".todo input");
@@ -380,7 +405,7 @@
   $("fit").addEventListener("change", function () { state.fit = $("fit").checked; save(); paintPath(); });
 
   // --- moving around. The address remembers where you are, so Back works.
-  function paintAll() { paintArk(); paintSetup(); paintPrompt(); paintPath(); }
+  function paintAll() { paintArk(); paintSetup(); paintPrompt(); paintPrompts(); paintPath(); }
   function show(view) {
     $("intro").hidden = view !== "questions";
     VIEWS.forEach(function (v) { $("v-" + v).hidden = v !== view; $("t-" + v).setAttribute("aria-selected", String(v === view)); });

@@ -67,7 +67,7 @@
         <span class="st now">Open now · free</span>
         <h3>Use it today</h3>
         <ul>
-          <li><b>Starter path</b>Answer seven questions and leave with the tools you need, what they cost, and a record of what you decided. <a href="start.html">Start</a></li>
+          <li><b>Starter path</b>Answer seven questions and leave with the tools you need, what they cost, and AI prompts written for your setup. <a href="start.html">Start</a></li>
           <li><b>Free account <em>Beta</em></b>Saves your path so you can open it on another device. No password to remember. <a href="account.html">Sign up or sign in</a></li>
           <li><b>Security checklist</b>Eight doors to lock this week, and a prompt to give your AI tool. <a href="security.html">Read it</a></li>
         </ul>
@@ -78,6 +78,9 @@
         <ul>
           <li><b>Daily site checks</b>Running on our own sites every day. <a href="#checks">What we check</a></li>
           <li><b>Alerts</b>One message when a problem starts, and one when it's fixed.</li>
+          <li><b>Dashboard</b>All your sites in one place, with the ones that need you first. Check a site again whenever you like.</li>
+          <li><b>Weekly summary</b>One email a week: what's open, what was fixed, and what to improve.</li>
+          <li><b>Vendor outages</b>See when a service your site uses, such as Vercel or Supabase, reports a problem of its own.</li>
           <li><b>Fix prompts</b>Each alert explains the problem and gives you a prompt for your AI tool. <a href="#fix">See an example</a></li>
           <li><b>Recovery Kit</b>A map of your accounts, what to fix first, and sheets to print for the day you're locked out.</li>
         </ul>
@@ -86,9 +89,7 @@
         <span class="st soon">In development</span>
         <h3>Still to come</h3>
         <ul>
-          <li><b>Speed and search checks</b>How fast your pages load, and problems that hurt how you show up in search.</li>
-          <li><b>Exposed key check</b>Secret keys left where visitors can read them.</li>
-          <li><b>Dashboard and weekly summary</b>All your sites in one place.</li>
+          <li><b>Google's danger list</b>Know if Google starts warning visitors away from your site.</li>
           <li><b>Site Vault</b>A sealed copy of your site from its last healthy day. <a href="sample-recovery-plan.html">See a sample recovery plan</a></li>
           <li><b>Studio</b>For freelancers who look after sites for clients.</li>
         </ul>
@@ -98,22 +99,72 @@
 
   <section id="checks" aria-labelledby="checks-h">
     <span class="planned">In testing</span>
-    <h2 id="checks-h">Eight checks, every day, from the outside.</h2>
-    <p class="lede" style="margin-bottom:28px">We look at your site the way a visitor does. There's nothing to install, and we never ask for passwords or access to your code.</p>
+    <h2 id="checks-h">Thirty-one checks, every day, from the outside.</h2>
+    <p class="lede" style="margin-bottom:28px">There's nothing to install, and we never ask for passwords or access to your code.</p>
     <div class="checks">
-      <ul class="list">
-        <li><strong>Is it up?</strong><span>Your key pages load, and how long they take.</span></li>
-        <li><strong>Security certificate</strong><span>It's trusted, and how many days until it expires.</span></li>
-        <li><strong>Domain renewal</strong><span>Days until your web address runs out.</span></li>
-        <li><strong>Domain lock</strong><span>Your address is protected from being moved to another company.</span></li>
-      </ul>
-      <ul class="list">
-        <li><strong>Fake email</strong><span>Records are in place that make it harder to fake email in your name.</span></li>
-        <li><strong>Browser protections</strong><span>Which recommended security headers your site sends.</span></li>
-        <li><strong>Hidden from Google</strong><span>Pages accidentally told not to appear in search.</span></li>
-        <li><strong>Sitemap and robots file</strong><span>The files search engines read are there and valid.</span></li>
-      </ul>
+      <div>
+        <h3>Can people reach you?</h3>
+        <ul class="list">
+          <li><strong>Is it up?</strong><span>Your key pages load.</span></li>
+          <li><strong>Security certificate</strong><span>It's trusted, and how many days until it expires.</span></li>
+          <li><strong>Domain renewal</strong><span>Days until your web address runs out.</span></li>
+          <li><strong>Domain lock</strong><span>Your address is protected from being moved to another company.</span></li>
+          <li><strong>Hidden from Google</strong><span>Pages accidentally told not to appear in search.</span></li>
+          <li><strong>Sitemap and robots file</strong><span>The files search engines read are there and valid.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Is your name protected?</h3>
+        <ul class="list">
+          <li><strong>Fake email</strong><span>Records are in place that make it harder to fake email in your name.</span></li>
+          <li><strong>Email signing</strong><span>Your email carries a signature that proves it's yours.</span></li>
+          <li><strong>DNS servers</strong><span>The records that run your address haven't changed unexpectedly.</span></li>
+          <li><strong>New certificates</strong><span>We notice if a company you haven't used before issues one for your address.</span></li>
+          <li><strong>Certificate limits</strong><span>Only the companies you name may issue one.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Is the site locked down?</h3>
+        <ul class="list">
+          <li><strong>Browser protections</strong><span>Which recommended security headers your site sends.</span></li>
+          <li><strong>Secure address</strong><span>Visitors are moved to https://, and nothing loads insecurely.</span></li>
+          <li><strong>Cookies</strong><span>The cookies on your home page have the right protections.</span></li>
+          <li><strong>Old encryption</strong><span>Outdated versions are turned off.</span></li>
+          <li><strong>Security contact</strong><span>People can find out how to report a problem.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Is anything left open?</h3>
+        <ul class="list">
+          <li><strong>Secret keys</strong><span>Common kinds of key left in code that visitors can read.</span></li>
+          <li><strong>Private files</strong><span>Settings, code history and backups that anyone could download.</span></li>
+          <li><strong>Open database</strong><span>Supabase or Firebase data that answers without a sign-in.</span></li>
+          <li><strong>Old subdomains</strong><span>Addresses still pointing at services that are gone.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Is it quick?</h3>
+        <ul class="list">
+          <li><strong>Response time</strong><span>How long your slowest key page takes to arrive.</span></li>
+          <li><strong>Page weight</strong><span>How much your home page makes people download.</span></li>
+          <li><strong>Large images</strong><span>Pictures that are bigger than they need to be.</span></li>
+          <li><strong>Compression</strong><span>Files are shrunk before they're sent.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Can people find and use it?</h3>
+        <ul class="list">
+          <li><strong>Page titles</strong><span>Each key page has its own.</span></li>
+          <li><strong>Page descriptions</strong><span>The text search engines often show is filled in.</span></li>
+          <li><strong>Main headings</strong><span>Each page says what it's about.</span></li>
+          <li><strong>Preferred address</strong><span>No page tells search engines to list a different one by mistake.</span></li>
+          <li><strong>Phone layout</strong><span>Pages are set up to fit a phone screen.</span></li>
+          <li><strong>Image descriptions</strong><span>People who can't see your pictures know what they show.</span></li>
+          <li><strong>Broken links</strong><span>Links on your home page don't lead to missing pages.</span></li>
+        </ul>
+      </div>
     </div>
+    <p class="muted" style="margin-top:24px">The four "left open" checks look for weak spots, so they'll run only on sites you've proved are yours. We never keep a key, file or customer record we find. Outside checks can't see everything, so a clean result doesn't mean a site is secure.</p>
   </section>
 
   <section id="fix" aria-labelledby="fix-h">
@@ -151,7 +202,7 @@
     <div class="faq">
       <details>
         <summary>What can I use right now?</summary>
-        <p>The starter path, a free account to save it, and the security checklist. Site checks, alerts and the Recovery Kit are built, but we're still testing them ourselves.</p>
+        <p>The starter path with its AI prompts, a free account to save it, and the security checklist. Site checks, alerts, the dashboard and the Recovery Kit are built, but we're still testing them ourselves.</p>
       </details>
       <details>
         <summary>Do I need an account?</summary>
@@ -164,6 +215,10 @@
       <details>
         <summary>Will Arkyser change anything on my site?</summary>
         <p>No. It reads and reports. Any fix is yours to make, or to hand to your AI tool.</p>
+      </details>
+      <details>
+        <summary>Do the checks use AI?</summary>
+        <p>No. They're fixed tests that run the same way every day. AI comes in when you paste a fix prompt into your own tool.</p>
       </details>
       <details>
         <summary>Will this improve my Google ranking?</summary>

@@ -41,7 +41,7 @@
     <div>
       <span class="plac">Free starter path</span>
       <h1 class="page" id="top-h">Build your ark.</h1>
-      <p class="lede" id="intro">Answer seven questions and leave with the tools you need, what they cost, and a record of what you decided. No coding background or sign-up needed.</p>
+      <p class="lede" id="intro">Answer seven questions and leave with the tools you need, what they cost, and AI prompts written for your setup. No coding background or sign-up needed.</p>
     </div>
   </div>
 
@@ -49,7 +49,7 @@
 
   <div class="views" role="tablist" aria-label="Starter path" id="views" hidden>
     <button type="button" role="tab" id="t-questions" data-go="questions" aria-controls="v-questions"><span>1. </span>Questions<small>About two minutes</small></button>
-    <button type="button" role="tab" id="t-setup" data-go="setup" aria-controls="v-setup"><span>2. </span>My setup<small>Your tools and decisions</small></button>
+    <button type="button" role="tab" id="t-setup" data-go="setup" aria-controls="v-setup"><span>2. </span>My setup<small>Your tools and AI prompts</small></button>
     <button type="button" role="tab" id="t-path" data-go="path" aria-controls="v-path"><span>3. </span>The path<small>Seven stops, one at a time</small></button>
   </div>
   <noscript><p class="lede" style="margin-top:28px">The questions need JavaScript. Everything on the path is below without it.</p></noscript>
@@ -75,6 +75,14 @@
       <div class="bench setup">
         <div class="glass arkbox"><svg viewBox="0 0 480 440" role="img" aria-label="Your setup drawn as an ark. The same information is in the list."><defs><clipPath id="hull2"><path d="M240 16 384 144V208H464C452 336 392 424 296 424H184C88 424 28 336 16 208H96V144Z"/></clipPath></defs><g clip-path="url(#hull2)"><g class="part" data-part="address"><rect x="96" y="16" width="288" height="122"/><text class="l" x="240" y="94">Address</text><text class="n" x="240" y="118">?</text></g><g class="part" data-part="builder"><rect x="96" y="144" width="288" height="58"/><text class="l" x="240" y="166">Building tool</text><text class="n" x="240" y="190">?</text></g><g class="part" data-part="hosting"><rect x="16" y="208" width="221" height="66"/><text class="l" x="132" y="234">Hosting</text><text class="n" x="132" y="259">?</text></g><g class="part" data-part="payments"><rect x="243" y="208" width="221" height="66"/><text class="l" x="348" y="234">Payments</text><text class="n" x="348" y="259">?</text></g><g class="part" data-part="data"><rect x="16" y="280" width="221" height="62"/><text class="l" x="140" y="304">Data and logins</text><text class="n" x="140" y="328">?</text></g><g class="part" data-part="email"><rect x="243" y="280" width="221" height="62"/><text class="l" x="340" y="304">App email</text><text class="n" x="340" y="328">?</text></g><g class="part" data-part="code"><rect x="16" y="348" width="221" height="40"/><text class="n s" x="158" y="375">Versions</text></g><g class="part" data-part="visitors"><rect x="243" y="348" width="221" height="40"/><text class="n s" x="322" y="375">Visitors</text></g><g class="part" data-part="backup"><rect x="16" y="394" width="448" height="30"/><text class="n s" x="240" y="416">Backup</text></g></g></svg><p class="arkkey"><span><i></i>Suggested</span><span><i class="s"></i>Decided</span><span><i class="x"></i>Not needed yet</span></p></div>
         <div class="glass rowsbox"><div id="rows"></div><div class="skip" id="skip"></div></div>
+      </div>
+      <div class="glass own" id="prompts">
+        <h3>Your AI prompts</h3>
+        <p>Written for your setup, in the order to use them. They cover what our daily checks look for, as far as it applies to you, and more. Paste one at a time into your AI tool.</p>
+        <p class="need" id="prompts-need">The first prompt has blanks until you describe your idea. <button type="button" class="quiet" data-stop="plan">Describe it</button></p>
+        <div id="prompt-list"></div>
+        <div class="actions"><button type="button" class="btn ghost" id="save-prompts">Download all prompts</button><span id="prompts-said" role="status"></span></div>
+        <p class="small">AI tools make mistakes. These prompts lower the risk, but they don't replace a security review by a person.</p>
       </div>
       <div class="glass own">
         <h3>Other decisions</h3>
@@ -214,7 +222,7 @@
       <li class="glass"><strong>Decide</strong>Keep it, fix it or go back. After two failed fixes, go back and ask a different way.</li>
     </ol>
       <h3 class="sub">Write your first planning prompt</h3>
-      <p class="muted" style="max-width:62ch">Fill in what you know. Your setup and decisions are added for you. Then paste the prompt into your building tool.</p>
+      <p class="muted" style="max-width:62ch">Fill in what you know. Your setup and decisions are added for you. Then paste the prompt into your building tool. Prompts for building, protecting and launching are in <a href="#setup">My setup</a>.</p>
       <form class="glass builder" id="planner" autocomplete="off">
         <div>
           <label>What are you building?<input type="text" name="what" maxlength="200" placeholder="A booking page for dog groomers"></label>
@@ -338,6 +346,7 @@
 
 <script src="arkyser.js"></script>
 <script src="start-rules.js"></script>
+<script src="start-prompts.js"></script>
 <script src="start.js"></script>
 <script src="account-config.js"></script>
 <script src="account-api.js"></script>
